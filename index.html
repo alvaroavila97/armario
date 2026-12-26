@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Armario</title>
+<meta name="robots" content="noindex">
+<!-- La página no puede enviar datos a ningún sitio de fuera: solo hablar con su propia dirección. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Armario">
+<meta name="theme-color" content="#eef1ef" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0f1512" media="(prefers-color-scheme:dark)">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<style>
+:root{color-scheme:light dark;--bg:#eef1ef;--sup:#fff;--sup2:#e3e8e5;--sel:#fff;--ink:#14201b;--ink2:#52605a;--line:#cdd5d1;--cinta:#f6c915;--mal:#a5321a;--malbg:#fbe4dd;--corto:#1c5590;--cortobg:#dfeaf6;--bien:#1d6540;--bienbg:#dcefe4;--r:12px;--tab:calc(58px + env(safe-area-inset-bottom))}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1512;--sup:#19211d;--sup2:#26302b;--sel:#4a5a52;--ink:#ecf1ee;--ink2:#a3b0aa;--line:#35413b;--mal:#ffa48e;--malbg:#43211a;--corto:#a2ccf7;--cortobg:#1b3146;--bien:#93d9b0;--bienbg:#18382a}}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;scrollbar-color:var(--line) transparent}
+body{font:500 16px/1.4 "Avenir Next",system-ui,sans-serif;background:var(--bg);color:var(--ink);accent-color:var(--ink);caret-color:var(--corto);touch-action:manipulation;padding:env(safe-area-inset-top) 0 calc(var(--tab) + 24px)}
+::selection{background:var(--cinta);color:#14201b}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--corto);outline-offset:2px}
+h2:focus{outline:none}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+main{max-width:1080px;margin:auto;padding:14px 16px}
+h1{font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-.02em}
+h2{font-size:20px;line-height:1.25;font-weight:700;letter-spacing:-.01em;margin:32px 0 4px;text-wrap:balance}
+h3{font-size:16px;font-weight:700}
+.sub{color:var(--ink2);font-size:15px;max-width:68ch}
+.fila{display:flex;align-items:center;gap:10px}.crece{flex:1;min-width:0}
+.cab{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* controles */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:var(--r);background:var(--sup2);font-weight:600;text-align:center;transition:transform .15s,opacity .15s}
+.btn:active,.pr:active{transform:scale(.97)}.btn:disabled{opacity:.45;cursor:default}
+.btn.pri{background:var(--ink);color:var(--bg)}.btn.peligro{color:var(--mal);background:var(--malbg)}.btn.ancho{width:100%}
+label.btn:focus-within{outline:3px solid var(--corto);outline-offset:2px}
+.ico{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;flex:none}
+.campo{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--sup)}
+textarea.campo{min-height:96px;resize:vertical}.campo::placeholder{color:var(--ink2);opacity:1}
+select.campo{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--ink2) 50%),linear-gradient(-45deg,transparent 50%,var(--ink2) 50%);background-size:6px 6px;background-position:calc(100% - 19px) 55%,calc(100% - 13px) 55%;background-repeat:no-repeat}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips.desliza{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:3px 16px}.chips.desliza::-webkit-scrollbar{display:none}
+.chip{min-height:44px;padding:8px 14px;border-radius:22px;background:var(--sup);border:1px solid var(--line);font-size:15px;font-weight:600;white-space:nowrap;flex:none}
+.chip[aria-pressed=true]{background:var(--cinta);border-color:var(--cinta);color:#14201b}
+.chip small{font-weight:500;opacity:.75;margin-left:4px;font-size:13px}
+.seg{display:flex;background:var(--sup2);border-radius:var(--r);padding:3px}.seg button{flex:1;min-height:44px;border-radius:9px;font-weight:600;font-size:15px}.seg button[aria-pressed=true]{background:var(--sel);box-shadow:0 1px 4px rgb(0 0 0/.16)}
+/* cuadrícula de prendas */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px 10px;margin-top:14px;align-items:start}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 14px}}
+.pr{text-align:left;min-width:0;padding:0;transition:transform .15s;display:block;width:100%}
+.foto{display:block;position:relative;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:var(--sup2)}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.foto .sil{position:absolute;inset:14%;width:72%;height:72%;stroke:var(--ink2);stroke-width:.6;stroke-linejoin:round}
+.foto .num{position:absolute;left:6px;top:6px;background:var(--cinta);color:#14201b;font-weight:700;font-size:13px;padding:1px 8px;border-radius:10px}
+.pr b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.25;font-weight:600;margin-top:6px}
+.pr i{font-style:normal;font-size:12px;color:var(--ink2)}
+.punto{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid var(--line);vertical-align:-1px}
+/* avisos */
+.aviso{background:var(--sup);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}.aviso p{font-size:15px;margin:2px 0 10px}.aviso.urge{background:var(--cinta);border-color:var(--cinta);color:#14201b}.aviso.urge .btn{background:#14201b;color:#fff}
+.vacio{padding:36px 8px;text-align:center}.vacio .sil{width:88px;height:88px;fill:var(--sup2);stroke:var(--ink2);stroke-width:.5}.vacio p{color:var(--ink2);margin:6px auto 18px;max-width:34ch}
+/* conjuntos */
+.conjuntos{display:grid;gap:16px;margin-top:16px}@media(min-width:760px){.conjuntos{grid-template-columns:1fr 1fr}}
+.conj{background:var(--sup);border-radius:16px;padding:12px;border:1px solid var(--line);display:flex;flex-direction:column}
+.look{display:grid;align-items:start;grid-template-columns:repeat(3,1fr);gap:8px}.look.n4,.look.n2{grid-template-columns:repeat(4,1fr)}.look.n2{grid-template-columns:repeat(2,1fr)}
+.conj p{font-size:15px;margin:10px 2px;flex:1}
+.acc{display:flex;gap:8px}.acc .btn{flex:1;padding:8px 6px;font-size:14px;min-height:46px}.acc .on{background:var(--cinta);color:#14201b}.acc .on .i{fill:currentColor}
+/* cinta métrica: la señal visual del análisis */
+.cat{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:12px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.cinta{grid-column:1/-1;position:relative;height:30px;margin-top:4px;border-radius:4px;background:var(--sup2);overflow:hidden}
+.cinta .rango{position:absolute;top:0;bottom:0;background:var(--cinta)}
+.cinta .marcas{position:absolute;inset:0;color:var(--ink2)}
+.cinta .hay{position:absolute;top:0;bottom:0;width:30px;margin-left:-15px;background:#14201b;color:#fff;font-size:14px;font-weight:700;display:grid;place-items:center;border-radius:4px;font-variant-numeric:tabular-nums}
+@media(prefers-color-scheme:dark){.cinta .hay{background:#fff;color:#14201b}}
+.est{font-size:13px;font-weight:700;padding:2px 9px;border-radius:10px;align-self:center}.corta{color:var(--corto);background:var(--cortobg)}.sobrecargada{color:var(--mal);background:var(--malbg)}.equilibrada{color:var(--bien);background:var(--bienbg)}
+.dato{grid-column:1/-1;font-size:14px;color:var(--ink2)}
+.lin{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}.lin .foto{width:52px;flex:none;border-radius:8px}.lin p{font-size:14px;color:var(--ink2)}
+.tira{display:flex;gap:8px;overflow-x:auto;padding:8px 0}.tira .pr{width:84px;flex:none}
+/* barra inferior */
+nav{position:fixed;inset:auto 0 0;background:var(--sup);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav>div{display:grid;grid-template-columns:1fr 1fr 72px 1fr 1fr;max-width:560px;margin:auto;height:58px}
+nav button{display:grid;place-items:center;align-content:center;gap:1px;font-size:12px;font-weight:600;color:var(--ink2)}
+nav button[aria-current=page]{color:var(--ink)}nav button[aria-current=page] .i{stroke-width:2.5}
+nav .mas{background:var(--cinta);color:#14201b;width:54px;height:54px;border-radius:50%;place-self:center;margin-top:-14px;box-shadow:0 4px 12px rgb(0 0 0/.22)}nav .mas .i{width:28px;height:28px;stroke-width:2.4}
+/* hojas */
+dialog{border:0;padding:0;color:inherit;background:var(--bg);width:100%;max-width:620px;margin:auto auto 0;border-radius:18px 18px 0 0;max-height:calc(100dvh - env(safe-area-inset-top) - 14px);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column;animation:sube .24s cubic-bezier(.16,1,.3,1)}
+dialog::backdrop{background:rgb(8 14 11/.55)}
+@keyframes sube{from{transform:translateY(40px)}}
+@media(min-width:700px){dialog{margin:auto;border-radius:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hcab{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line)}.hcab h2{margin:0;flex:1}
+.hcue{overflow-y:auto;padding:14px 16px 24px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.hpie{padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;gap:10px}.hpie .btn{flex:1}
+.bl{margin-top:20px}.bl>h3,.bl>.fila{margin-bottom:8px}.bl small{color:var(--ink2);font-weight:500;font-size:14px}
+.fpeq{display:flex;gap:14px;align-items:center}.fpeq .foto{width:104px;flex:none}.fpeq .btn{padding:8px 14px}.fpeq .campo{margin-bottom:10px}
+.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px 4px}
+.cols button{display:grid;justify-items:center;align-content:start;gap:4px;font-size:12px;line-height:1.15;padding:4px 0;min-height:62px;font-weight:500}
+.cols span{width:36px;height:36px;border-radius:50%;border:1px solid var(--line)}.cols [aria-pressed=true]{font-weight:700}.cols [aria-pressed=true] span{outline:3px solid var(--cinta);outline-offset:0;box-shadow:0 0 0 5px var(--ink)}
+details{margin-top:22px;border-top:1px solid var(--line)}summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}summary::after{content:"";width:9px;height:9px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg);margin-left:auto;margin-right:6px}details[open]>summary::after{transform:rotate(-135deg)}
+.edcat{border:1px solid var(--line);border-radius:var(--r);padding:10px;margin-bottom:10px;background:var(--sup);display:grid;gap:8px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dos label,.et{display:grid;gap:4px;font-size:14px;font-weight:600}
+ol.pasos{padding-left:22px;display:grid;gap:18px}ol.pasos li::marker{font-weight:700}ol.pasos .btn,ol.pasos .campo{margin-top:8px}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(var(--tab) + 28px);margin:0 auto;max-width:480px;width:auto;background:var(--ink);color:var(--bg);border:0;border-radius:var(--r);padding:12px 16px;font-size:15px;font-weight:600;align-items:center;gap:12px;inset-block-start:auto}
+#toast:popover-open{display:flex}#toast span{flex:1}#toast button{font-weight:700;color:var(--cinta);min-height:44px;padding:0 8px}
+@media(prefers-color-scheme:dark){#toast button{color:#7a5f00}}
+</style>
+</head>
+<body>
+<main></main>
+<nav aria-label="Secciones"><div>
+<button data-a="tab" data-v="armario"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5c0-1.6 2.2-1.6 2.2-3.4A2.2 2.2 0 0 0 9.8 5M12 8.5 21 16a1.5 1.5 0 0 1-1 2.6H4A1.5 1.5 0 0 1 3 16z"/></svg>Armario</button>
+<button data-a="tab" data-v="combinar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 3 6l2 4 2-1v4h10V9l2 1 2-4-5-3c-1 2.5-7 2.5-8 0zM8 13v8h3l1-5 1 5h3v-8"/></svg>Combinar</button>
+<button class="mas" data-a="mas" aria-label="Añadir prendas"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+<button data-a="tab" data-v="analisis"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20v8H2zM6 8v3M10 8v4.5M14 8v3M18 8v4.5"/></svg>Análisis</button>
+<button data-a="tab" data-v="ajustes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>Ajustes</button>
+</div></nav>
+<dialog id="hoja"></dialog>
+<dialog id="conf"></dialog>
+<div id="toast" popover="manual" role="status"></div>
+<script id="logica">
+// ===== LÓGICA PURA (sin pantalla ni almacenamiento; la prueba pruebas/logica.test.mjs la ejecuta tal cual) =====
+const TEMP = { v: 'verano', e: 'entretiempo', i: 'invierno' }, BIT = { v: 1, e: 2, i: 4 };
+const FORMAL = ['', 'muy informal', 'informal', 'arreglado', 'formal', 'gala'];
+const ESTAMPADOS = { liso: 'Liso', rayas: 'Rayas', cuadros: 'Cuadros', flores: 'Flores', dibujo: 'Dibujo o logo', otro: 'Otro' };
+const ESTADOS = { nuevo: 'Nuevo', bueno: 'Bueno', gastado: 'Gastado', arreglar: 'Por arreglar' };
+const FRECUENCIAS = { mucho: 'Mucho', aveces: 'A veces', poco: 'Casi nunca' };
+const HUECOS = { base: 'Parte superior', medio: 'Jersey (solo o encima de otra)', sobre: 'Solo encima de otra', abajo: 'Parte inferior', calzado: 'Calzado', exterior: 'Capa exterior', traje: 'Traje (chaqueta y pantalón)', entero: 'Cuerpo entero', accesorio: 'Accesorio' };
+
+// [id, nombre, hex, neutro, tono 0-360, suave, familia para duplicados]
+const COLORES = [
+  ['negro', 'Negro', '#1b1b1e', 1], ['gris-oscuro', 'Gris oscuro', '#565a60', 1, 0, 0, 'gris'], ['gris-claro', 'Gris claro', '#c4c7ca', 1, 0, 0, 'gris'],
+  ['blanco', 'Blanco', '#ffffff', 1, 0, 0, 'claro'], ['crudo', 'Crudo', '#efe6d2', 1, 0, 0, 'claro'], ['beige', 'Beige', '#d8c3a0', 1, 0, 0, 'beige'],
+  ['camel', 'Camel', '#b98a55', 1, 0, 0, 'beige'], ['marron', 'Marrón', '#5d3f2c', 1], ['oliva', 'Verde oliva', '#6b6b3d', 1],
+  ['marino', 'Azul marino', '#1f2a44', 1], ['vaquero', 'Azul vaquero', '#4f6d8f', 1], ['azul', 'Azul', '#2f62b8', 0, 218],
+  ['celeste', 'Celeste', '#a9c8e6', 0, 210, 1], ['turquesa', 'Turquesa', '#2a9d9a', 0, 178], ['verde', 'Verde', '#2f7d4a', 0, 135],
+  ['verde-claro', 'Verde claro', '#b4d3a8', 0, 110, 1], ['amarillo', 'Amarillo', '#ecd24a', 0, 50], ['mostaza', 'Mostaza', '#c99a2a', 0, 43],
+  ['naranja', 'Naranja', '#dd7a2e', 0, 26], ['rojo', 'Rojo', '#c22f2f', 0, 0], ['burdeos', 'Burdeos', '#6e1f33', 0, 345],
+  ['rosa', 'Rosa', '#e9a9b8', 0, 345, 1], ['lila', 'Lila', '#bfaedb', 0, 265, 1], ['morado', 'Morado', '#6b4593', 0, 270],
+  ['plateado', 'Plateado', '#b2b6bb', 1], ['dorado', 'Dorado', '#c8a74a', 1],
+].map(([id, n, hex, neutro, tono = 0, suave = 0, fam = id], i) => ({ i, id, n, hex, neutro, tono, suave, fam, luz: [1, 3, 5].reduce((s, k, j) => s + parseInt(hex.substr(k, 2), 16) * [.3, .59, .11][j], 0) / 255 }));
+const COLOR = Object.fromEntries(COLORES.map(c => [c.id, c]));
+
+// Compatibilidad entre dos colores: [puntos 0-1, tipo]. Por debajo de 0,5 no se combinan.
+function parColor(a, b) {
+  const par = [a.id, b.id].sort().join('+');
+  if (a === b) return [a.id === 'vaquero' ? .55 : .75, 'tono'];
+  if (par === 'marino+negro' || par === 'marron+negro') return [.55, 'neutros'];
+  if (a.neutro && b.neutro && (a.id === 'vaquero' || b.id === 'vaquero')) return [.95, 'neutros']; // el vaquero va con cualquier neutro, aunque sea de luz parecida
+  if (a.neutro && b.neutro) return [Math.abs(a.luz - b.luz) > .3 ? .95 : .75, 'neutros'];
+  if (a.neutro || b.neutro) return [.9, 'base'];
+  let d = Math.abs(a.tono - b.tono); d = Math.min(d, 360 - d);
+  if (d <= 40) return [.75, 'vecinos'];
+  if (a.suave || b.suave) return [.6, 'suave'];
+  return d >= 140 ? [.7, 'complementarios'] : [d >= 100 ? .4 : .3, 'choque'];
+}
+const PAR = COLORES.map(a => COLORES.map(b => parColor(a, b)));
+
+const sub = (n, h, f, t, c, d) => ({ id: norm(n).replace(/ /g, '-'), n, h, f, t, ...(c && { c }), ...(d && { d: 1 }) });
+function norm(s) { return String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
+
+const CATS0 = [
+  { id: 'camisetas', n: 'Camisetas', min: 8, max: 14, subs: [sub('Camiseta básica', 'base', 2, 'vei'), sub('Camiseta con dibujo', 'base', 1, 'vei'), sub('Camiseta de manga larga', 'base', 2, 'ei')] },
+  { id: 'camisas', n: 'Camisas y polos', min: 8, max: 14, subs: [sub('Camisa de vestir', 'base', 4, 'vei', 'blanco,celeste,rosa'), sub('Camisa informal', 'base', 3, 'vei', 'blanco,celeste,marino,oliva'), sub('Camisa de lino', 'base', 3, 'v', 'blanco,celeste,beige'), sub('Camisa vaquera', 'base', 2, 'ei', 'vaquero'), sub('Polo', 'base', 3, 've'), sub('Polo de manga larga', 'base', 3, 'ei')] },
+  { id: 'jerseis', n: 'Jerséis y sudaderas', min: 5, max: 9, subs: [sub('Jersey fino', 'medio', 3, 'ei'), sub('Jersey grueso', 'medio', 2, 'i'), sub('Jersey de cuello alto', 'medio', 3, 'i'), sub('Cárdigan', 'sobre', 3, 'ei'), sub('Chaleco de punto', 'sobre', 3, 'ei'), sub('Sudadera', 'medio', 1, 'ei')] },
+  { id: 'pantalones', n: 'Pantalones', min: 5, max: 9, subs: [sub('Vaqueros', 'abajo', 2, 'vei', 'vaquero,negro,gris-oscuro'), sub('Chinos', 'abajo', 3, 'vei', 'beige,marino,oliva,gris-oscuro'), sub('Pantalón de vestir', 'abajo', 4, 'vei', 'gris-oscuro,marino,gris-claro'), sub('Pantalón de lino', 'abajo', 3, 'v', 'beige,crudo,marino'), sub('Pantalón de pana', 'abajo', 3, 'i', 'marron,oliva,beige'), sub('Pantalón cargo', 'abajo', 2, 'vei', 'oliva,beige,negro'), sub('Jogger', 'abajo', 1, 'ei', 'gris-oscuro,negro'), sub('Mono o peto', 'entero', 2, 'vei', 'vaquero,marino')] },
+  { id: 'cortos', n: 'Pantalones cortos', min: 3, max: 6, subs: [sub('Bermudas', 'abajo', 2, 'v', 'beige,marino,oliva'), sub('Vaquero corto', 'abajo', 1, 'v', 'vaquero'), sub('Bañador', 'abajo', 1, 'v', 'marino')] },
+  { id: 'abrigos', n: 'Chaquetas y abrigos', min: 4, max: 8, subs: [sub('Americana', 'exterior', 4, 'vei', 'marino,gris-oscuro'), sub('Blazer informal', 'exterior', 3, 'ei', 'marino,gris-oscuro,marron'), sub('Cazadora', 'exterior', 2, 'ei', 'marino,negro,oliva,marron'), sub('Cazadora vaquera', 'exterior', 2, 'e', 'vaquero'), sub('Sobrecamisa', 'exterior', 2, 'ei', 'oliva,marino,beige'), sub('Gabardina', 'exterior', 4, 'ei', 'beige,marino'), sub('Abrigo de paño', 'exterior', 4, 'i', 'marino,camel,gris-oscuro'), sub('Plumífero', 'exterior', 2, 'i', 'negro,marino'), sub('Parka', 'exterior', 2, 'i', 'oliva,marino'), sub('Chubasquero', 'exterior', 1, 'ei', 'marino')] },
+  { id: 'calzado', n: 'Calzado', min: 4, max: 8, subs: [sub('Zapatillas urbanas', 'calzado', 2, 'vei', 'blanco,negro,marino'), sub('Zapatillas de piel lisas', 'calzado', 3, 'vei', 'blanco,marino'), sub('Zapatos de vestir', 'calzado', 4, 'vei', 'negro,marron'), sub('Mocasines', 'calzado', 3, 'vei', 'marron,marino,camel'), sub('Botines', 'calzado', 3, 'ei', 'marron,negro,camel'), sub('Botas', 'calzado', 2, 'i', 'marron,negro'), sub('Náuticos', 'calzado', 2, 'v', 'marino,marron'), sub('Alpargatas', 'calzado', 2, 'v', 'marino,crudo'), sub('Sandalias', 'calzado', 1, 'v', 'marron'), sub('Zapatillas de deporte', 'calzado', 1, 'vei', '', 1)] },
+  { id: 'deportiva', n: 'Ropa deportiva', min: 4, max: 10, subs: [sub('Camiseta técnica', 'base', 1, 'vei', '', 1), sub('Sudadera técnica', 'medio', 1, 'ei', '', 1), sub('Pantalón corto técnico', 'abajo', 1, 'vei', '', 1), sub('Mallas', 'abajo', 1, 'ei', '', 1), sub('Pantalón de chándal', 'abajo', 1, 'ei', '', 1), sub('Chaqueta deportiva', 'exterior', 1, 'ei', '', 1), sub('Chándal completo', 'entero', 1, 'ei', '', 1)] },
+  { id: 'formal', n: 'Trajes y formal', min: 1, max: 4, subs: [sub('Traje', 'traje', 4, 'vei', 'marino,gris-oscuro'), sub('Traje de tres piezas', 'traje', 5, 'ei', 'marino,gris-oscuro'), sub('Esmoquin', 'traje', 5, 'vei', 'negro'), sub('Chaleco de vestir', 'sobre', 4, 'vei')] },
+  { id: 'accesorios', n: 'Accesorios', min: 5, max: 12, subs: [sub('Cinturón', 'accesorio', 3, 'vei'), sub('Corbata', 'accesorio', 4, 'vei'), sub('Pajarita', 'accesorio', 5, 'vei'), sub('Bufanda', 'accesorio', 3, 'i'), sub('Gorro', 'accesorio', 2, 'i'), sub('Gorra', 'accesorio', 1, 've'), sub('Reloj', 'accesorio', 3, 'vei'), sub('Gafas de sol', 'accesorio', 2, 've'), sub('Bolsa o mochila', 'accesorio', 2, 'vei')] },
+];
+// dep: ropa deportiva 'no' | 'si' (permitida) | 'solo'
+const OCAS0 = [
+  { id: 'diario', n: 'Diario', min: 1, max: 3, dep: 'no' }, { id: 'trabajo', n: 'Trabajo', min: 3, max: 4, dep: 'no' }, { id: 'salir', n: 'Salir', min: 2, max: 4, dep: 'no' },
+  { id: 'formal', n: 'Evento formal', min: 4, max: 5, dep: 'no' }, { id: 'deporte', n: 'Deporte', min: 1, max: 2, dep: 'solo' },
+];
+
+const catDe = (p, cats) => cats.find(c => c.id === p.cat);
+const subDe = (p, cats) => { const c = catDe(p, cats); return c && (c.subs.find(s => s.id === p.sub) || c.subs[0]); };
+const nombreDe = (p, cats) => p.nombre || [subDe(p, cats)?.n, COLOR[p.c1]?.n.toLowerCase()].filter(Boolean).join(' · ') || (p.num ? 'Foto ' + p.num : 'Sin nombre');
+const temporadaDe = (fecha = new Date()) => 'iiieevvvveii'[fecha.getMonth()]; // Madrid: abr-may y oct entretiempo, jun-sep verano
+
+// Deja una prenda con tipos y valores seguros, venga de donde venga (formulario, IA o copia).
+function limpiar(p, cats) {
+  const cat = cats.find(c => c.id === p.cat), s = cat && (cat.subs.find(x => x.id === p.sub) || cat.subs[0]), uno = (v, o, def) => Object.hasOwn(o, v) ? v : def;
+  const txt = (v, n) => String(v ?? '').trim().slice(0, n), f = Math.round(+p.f);
+  const q = {
+    id: txt(p.id, 60), nombre: txt(p.nombre, 80), cat: cat ? cat.id : '', sub: s ? s.id : '', c1: uno(p.c1, COLOR, ''), c2: uno(p.c2, COLOR, ''),
+    est: uno(p.est, ESTAMPADOS, 'liso'), temp: [...'vei'].filter(t => String(p.temp ?? '').includes(t)).join('') || s?.t || 'vei',
+    f: f >= 1 && f <= 5 ? f : s?.f || 2, estado: uno(p.estado, ESTADOS, 'bueno'), frec: uno(p.frec, FRECUENCIAS, 'aveces'), notas: txt(p.notas, 1000),
+    alta: +p.alta || Date.now(), arch: !!p.arch, usos: [...new Set((Array.isArray(p.usos) ? p.usos : []).filter(d => /^\d{4}-\d\d-\d\d$/.test(d)))].sort(), foto: !!p.foto,
+  };
+  if (+p.num) q.num = +p.num;
+  q.pend = !(q.cat && q.c1);
+  return q;
+}
+
+// Pone al día un armario guardado con una versión anterior. Devuelve true si ha cambiado algo que haya que guardar.
+// Para el próximo cambio de valores guardados: subir VERSION y añadir otro «if (v < 3)».
+const VERSION = 2;
+function migrar(aj, prendas) {
+  const v = aj.v || 1; if (v >= VERSION) return false;
+  if (v < 2) { // mocasines todo el año; solo si seguían con la temporada de fábrica
+    for (const s of aj.cats.flatMap(c => c.subs)) if (s.id === 'mocasines' && s.t === 've') s.t = 'vei';
+    for (const p of prendas) if (p.sub === 'mocasines' && p.temp === 've') p.temp = 'vei';
+  }
+  aj.v = VERSION; return true;
+}
+
+// Versión ligera de las prendas utilizables (clasificadas, sin archivar, sin arreglos pendientes) para calcular deprisa.
+const util = p => !p.pend && !p.arch && p.estado !== 'arreglar';
+const ligera = (p, cats) => { const s = subDe(p, cats); return { id: p.id, h: s.h, f: p.f, t: [...p.temp].reduce((m, x) => m | BIT[x], 0), d: s.d ? 1 : 0, e: p.est !== 'liso', c: COLOR[p.c1].i, c2: COLOR[p.c2]?.i ?? -1, sub: s.id, sn: s.n, cat: p.cat, vq: s.h === 'abajo' && /^vaqueros/i.test(s.n), p }; };
+const preparar = (prendas, cats) => prendas.filter(util).map(p => ligera(p, cats));
+
+// Puntos de formalidad que pueden separar a dos prendas: 2 entre vaqueros y parte de arriba, y entre una chaqueta o abrigo
+// y lo demás (salvo trajes y pantalón corto). En el resto, 1; sobre todo entre pantalón y calzado, donde más se nota.
+const margen = (a, b) => (a.vq && (b.h === 'base' || b.h === 'medio')) || (a.h === 'exterior' && b.h !== 'traje' && b.h !== 'accesorio' && b.cat !== 'cortos') ? 2 : 1;
+// Regla que rompe una pareja de prendas, o '' si combinan.
+function choque(a, b) {
+  if (Math.abs(a.f - b.f) > Math.max(margen(a, b), margen(b, a))) return 'formalidad';
+  if (!(a.t & b.t)) return 'temporada';
+  if (a.d !== b.d && a.h !== 'accesorio' && b.h !== 'accesorio') return 'mezcla con ropa deportiva';
+  if (a.e && b.e) return 'dos estampados';
+  // El secundario de una prenda se compara con el principal de la otra, no con su secundario: dos detalles pequeños no chocan.
+  return PAR[a.c][b.c][0] < .5 || (a.c2 >= 0 && PAR[a.c2][b.c][0] < .5) || (b.c2 >= 0 && PAR[a.c][b.c2][0] < .5) ? 'color' : '';
+}
+// Los vaqueros valen un punto menos en ocasiones que empiezan en 3 o menos (Trabajo sí, Evento formal no).
+const cabe = (xs, o) => xs.every(x => x.f >= o.min - (x.vq && o.min <= 3 ? 1 : 0) && x.f <= o.max && (x.h === 'accesorio' || o.dep === 'si' || (o.dep === 'solo' ? x.d : !x.d)));
+
+// Recorre todos los conjuntos mínimos válidos: superior+inferior+calzado, superior+traje+calzado o cuerpo entero+calzado.
+function nucleos(P, ocs, mascara = 7) {
+  const de = h => P.filter(p => p.h === h), sal = [], zs = de('calzado'), base = de('base');
+  const cruza = (as, bs) => { for (const a of as) for (const b of bs) if (!choque(a, b)) for (const z of zs) if (a.t & b.t & z.t & mascara && !choque(a, z) && !choque(b, z)) { const n = [a, b, z]; if (ocs.some(o => cabe(n, o))) sal.push(n); } };
+  cruza([...base, ...de('medio')], de('abajo')); cruza(base, de('traje'));
+  for (const e of de('entero')) for (const z of zs) if (e.t & z.t & mascara && !choque(e, z) && ocs.some(o => cabe([e, z], o))) sal.push([e, z]);
+  return sal;
+}
+const clave = xs => xs.map(x => x.id).sort().join('|');
+// Parejas que la costumbre premia (+) o desaconseja (-), por tipo de prenda. Solo ordenan; no prohíben.
+const CLASICOS = [
+  [/^mocasines/i, /^(vaqueros|chinos|pantalón de (vestir|lino))/i, 1], [/^zapatos de vestir/i, /^(pantalón de vestir|chinos|traje)/i, 1], [/^(botines|botas)/i, /^(vaqueros|chinos|pantalón de pana)/i, 1],
+  [/^zapatillas (urbanas|de piel)/i, /^(vaqueros|chinos)/i, 1], [/^(náuticos|alpargatas)/i, /^(bermudas|pantalón de lino|chinos)/i, 1],
+  [/^(americana|blazer)/i, /^(vaqueros|chinos|pantalón de vestir)/i, 1], [/^abrigo de paño/i, /^jersey de cuello/i, 1],
+  [/^(mocasines|zapatos de vestir)/i, /^(jogger|pantalón cargo)/i, -2], [/^(americana|blazer|abrigo de paño|gabardina)/i, /^(jogger|pantalón cargo|sudadera|camiseta con dibujo)/i, -2],
+];
+const memoClas = {};
+const clasico = (a, b) => memoClas[a.sn + '|' + b.sn] ??= CLASICOS.find(([p, q]) => (p.test(a.sn) && q.test(b.sn)) || (p.test(b.sn) && q.test(a.sn)))?.[2] || 0;
+// Color de una pareja: manda el principal; el secundario pesa un 30 % y puntúa al máximo si se repite en la otra prenda.
+function notaColor(a, b) {
+  const s = [a.c2 >= 0 && [a.c2, b.c], b.c2 >= 0 && [b.c2, a.c]].filter(Boolean).map(([x, y]) => x === y ? 1 : PAR[x][y][0]), n = PAR[a.c][b.c][0];
+  return s.length ? n * .7 + Math.max(...s) * .3 : n;
+}
+// Nota de un conjunto: media de color por parejas más .1 por clásico y -.2 por mezcla rara.
+function puntos(xs) { let s = 0, n = 0, k = 0; for (let i = 0; i < xs.length; i++) for (let j = i + 1; j < xs.length; j++) { s += notaColor(xs[i], xs[j]); k += clasico(xs[i], xs[j]); n++; } return (n ? s / n : .7) + k * .1; }
+const vivos = xs => new Set(xs.filter(x => x.h !== 'accesorio').flatMap(x => [x.c, x.c2]).filter(c => c >= 0 && !COLORES[c].neutro)).size; // como mucho 2 colores vivos por conjunto
+const esCamisa = x => /camisa/i.test(x.sn), esAmericana = x => /americana|blazer/i.test(x.sn), esCuello = x => /corbata|pajarita/i.test(x.sn);
+const zonasQueFaltan = P => { const hay = (...h) => P.some(p => h.includes(p.h)), r = []; if (hay('entero') && hay('calzado')) return r; if (!hay('base', 'medio')) r.push('partes de arriba'); if (!hay('abajo', 'traje', 'entero')) r.push('partes de abajo'); if (!hay('calzado')) r.push('calzado'); return r; };
+
+// Generador. opts: { oc, temp, form (0 = cualquiera), fija (id), vetados:Set, vistos:Set, recientes:Set, azar, n }
+function generar(prendas, cats, ocs, opts) {
+  const { temp, form = 0, vetados = new Set(), vistos = new Set(), recientes = new Set(), azar = Math.random, n = 8 } = opts;
+  const oc = ocs.find(o => o.id === opts.oc) || ocs[0], bit = BIT[temp], ctx = `${oc.n.toLowerCase()} en ${TEMP[temp]}`;
+  const nada = motivo => ({ lista: [], total: 0, motivo });
+  const pf = opts.fija && prendas.find(p => p.id === opts.fija);
+  if (opts.fija && (!pf || !util(pf))) return nada('La prenda fijada está archivada, sin clasificar o por arreglar.');
+  const pasa = x => x.t & bit && cabe([x], oc) && (!form || Math.abs(x.f - form) <= 1);
+  const fija = pf && ligera(pf, cats);
+  if (fija && !(fija.t & bit)) return nada(`La prenda fijada es de ${[...pf.temp].map(t => TEMP[t]).join(' y ')}. Cambia la temporada o quita la prenda.`);
+  if (fija && !pasa(fija)) return nada(`La prenda fijada tiene formalidad ${fija.f}${fija.d ? ' y es deportiva' : ''}; no encaja en «${oc.n}» (${oc.min}-${oc.max})${form ? ' con el filtro de formalidad ' + form : ''}.`);
+  const P = preparar(prendas, cats).filter(pasa), faltan = zonasQueFaltan(P);
+  if (faltan.length) return nada(`Para ${ctx} necesitas ${faltan.join(' y ')} de formalidad ${oc.min}-${oc.max}.`);
+
+  let ns = nucleos(P, [oc], bit).filter(c => !vetados.has(clave(c)));
+  if (form) ns = ns.filter(c => Math.round(c.reduce((s, x) => s + x.f, 0) / c.length) === form);
+  const capa = fija && ['medio', 'sobre', 'exterior', 'accesorio'].includes(fija.h);
+  if (fija) ns = ns.filter(c => c.some(x => x.id === fija.id) || (capa && c.every(x => !choque(x, fija)) && c.reduce((m, x) => m & x.t, fija.t) & bit && puedeLlevar(c, fija)));
+  if (!ns.length) return nada(`Tienes prendas para ${ctx}, pero ninguna combinación cumple a la vez color, estampado y formalidad${fija ? ' con la prenda fijada' : ''}.`);
+
+  const cand = ns.map(c => ({ c, s: puntos(c) - (Math.max(...c.map(x => x.f)) - Math.min(...c.map(x => x.f))) * .08 - c.filter(x => recientes.has(x.id)).length * .12 - (vistos.has(clave(c)) ? .6 : 0) - (vivos(c) > 2 ? .4 : 0) + azar() * .18 })).sort((a, b) => b.s - a.s);
+  const veces = {}, sel = [];
+  // Primera vuelta: ninguna prenda se repite más de 2 veces. Si no llega, se rellena con el resto de válidas.
+  for (const tope of [2, 99]) for (const k of cand) if (sel.length < n && !sel.includes(k) && k.c.every(x => x.id === fija?.id || (veces[x.id] || 0) < tope)) { sel.push(k); k.c.forEach(x => veces[x.id] = (veces[x.id] || 0) + 1); }
+  const lista = sel.map(({ c }, i) => { const xs = abrigar(c, P, temp, oc, fija, veces, i, azar); return { ids: xs.map(x => x.id), nucleo: clave(c), porque: explicar(xs, temp) }; });
+  return { lista, total: ns.length, motivo: '' };
+}
+function puedeLlevar(xs, x) {
+  const arriba = xs[0], traje = xs.some(y => y.h === 'traje');
+  if (/chaleco/i.test(x.sn) && !esCamisa(arriba)) return false; // chaleco solo sobre camisa
+  if (x.h === 'medio' || x.h === 'sobre') return arriba.h === 'base' && !xs.some(y => y.h === 'medio' || y.h === 'sobre');
+  if (x.h === 'exterior') return !xs.some(y => y.h === 'exterior') && !(traje && esAmericana(x));
+  if (esCuello(x)) return esCamisa(arriba);
+  return true;
+}
+// Añade capas y un accesorio al conjunto mínimo según la temporada.
+function abrigar(c, P, temp, oc, fija, veces, i, azar) {
+  const xs = [...c], bit = BIT[temp];
+  const pon = (hs, extra = () => 0) => {
+    const k = P.filter(x => hs.includes(x.h) && puedeLlevar(xs, x) && vivos([...xs, x]) <= 2 && xs.every(y => !choque(x, y)) && xs.reduce((m, y) => m & y.t, x.t) & bit)
+      .map(x => ({ x, s: puntos([...xs, x]) + extra(x) - (veces[x.id] || 0) * .1 + azar() * .1 })).sort((a, b) => b.s - a.s)[0]?.x;
+    if (k) { xs.push(k); veces[k.id] = (veces[k.id] || 0) + 1; }
+    return k;
+  };
+  if (fija && !xs.some(x => x.id === fija.id)) xs.push(fija);
+  const traje = xs.some(x => x.h === 'traje');
+  if (temp === 'i') { if (!traje) pon(['medio', 'sobre']); pon(['exterior']); }
+  if (temp === 'e') (i % 2 && !traje && pon(['medio', 'sobre'])) || pon(['exterior']) || (!traje && pon(['medio', 'sobre']));
+  if (temp === 'v' && oc.min >= 4 && !traje) pon(['exterior'], x => esAmericana(x) ? .5 : -1);
+  if (!xs.some(x => x.h === 'accesorio')) pon(['accesorio'], x => esCuello(x) && oc.min >= 4 ? .4 : 0);
+  return xs;
+}
+function explicar(xs, temp) {
+  const ropa = xs.filter(x => x.h !== 'accesorio'), col = x => COLORES[x.c], nom = x => col(x).n.toLowerCase(), de = x => `${nom(x)} (${x.sn.toLowerCase()})`;
+  const color2 = ropa.filter(x => !col(x).neutro), unicos = [...new Set(color2.map(nom))], neutros = [...new Set(ropa.filter(x => col(x).neutro).map(nom))];
+  let r;
+  if (!color2.length) r = neutros.length === 1 ? `Todo en ${neutros[0]}: un tono único que estiliza` : `${neutros.slice(0, -1).join(', ')} y ${neutros.at(-1)} son neutros y combinan entre sí`;
+  else if (unicos.length === 1) r = color2.length > 1 ? `El ${unicos[0]} se repite en dos prendas y da unidad` : `El ${de(color2[0])} destaca porque el resto es neutro`;
+  else { const a = color2[0], b = color2.find(x => nom(x) !== nom(a)), t = PAR[a.c][b.c][1]; r = `${de(a)} y ${de(b)} ` + { vecinos: 'son colores vecinos y se ven armónicos', complementarios: 'son complementarios y se realzan', suave: 'funcionan porque uno de los dos es un tono suave' }[t]; }
+  const e = xs.find(x => x.e), fs = xs.map(x => x.f), a = Math.min(...fs), b = Math.max(...fs);
+  if (e) r += r.includes(`(${e.sn.toLowerCase()})`) ? ', y solo esa prenda lleva estampado' : `, con un único estampado (${e.sn.toLowerCase()})`;
+  const d = ropa.find(x => x.c2 >= 0 && !COLORES[x.c2].neutro && x.c2 !== x.c);
+  if (d) { const n2 = COLORES[d.c2].n.toLowerCase(), eco = xs.find(y => y !== d && y.c === d.c2); r += eco ? `, y el ${n2} de ${d.sn.toLowerCase()} se repite en ${eco.sn.toLowerCase()}` : `, con un toque ${n2}`; }
+  let cl; for (const x of ropa) for (const y of ropa) if (!cl && x !== y && clasico(x, y) > 0) cl = `${x.sn.toLowerCase()} con ${y.sn.toLowerCase()}`;
+  if (cl) r += `; ${cl} es un clásico`;
+  r += b - a > 1 ? `; mezcla lo arreglado con lo informal (${a}-${b}) y todo es apto para ${TEMP[temp]}` : `; formalidad pareja (${a === b ? a : a + '-' + b}) y todo apto para ${TEMP[temp]}`;
+  if (temp === 'i' && !xs.some(x => ['medio', 'sobre', 'exterior'].includes(x.h))) r += ', aunque no tienes una capa de abrigo que encaje';
+  return r[0].toUpperCase() + r.slice(1) + '.';
+}
+
+// ----- Análisis -----
+const DIA = 864e5, hoyISO = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const PLURAL = { base: 'partes de arriba', medio: 'partes de arriba', abajo: 'partes de abajo', traje: 'partes de abajo', calzado: 'pares de calzado' };
+function analizar(prendas, cats, ocs, ahora = new Date()) {
+  const act = prendas.filter(p => !p.pend && !p.arch), P = preparar(prendas, cats);
+  const recuento = cats.map(c => { const n = act.filter(p => p.cat === c.id).length; return { id: c.id, n: c.n, min: c.min, max: c.max, hay: n, estado: n < c.min ? 'corta' : n > c.max ? 'sobrecargada' : 'equilibrada' }; });
+  const r = { activas: act.length, recuento, faltan: zonasQueFaltan(P), duplicados: duplicados(act, cats), pocoUso: pocoUso(act, ahora), noEncajan: [], total: 0, compras: [] };
+  if (act.length < 5) return r;
+  const ns = nucleos(P, ocs); r.total = ns.length;
+  if (!r.faltan.length) r.noEncajan = noEncajan(P, ns);
+  r.compras = compras(P, ns, cats, ocs, recuento);
+  return r;
+}
+function duplicados(act, cats) {
+  const g = {};
+  for (const p of act) (g[[p.cat, subDe(p, cats).id, COLOR[p.c1].fam, p.est]] ||= []).push(p);
+  const sal = [];
+  for (const xs of Object.values(g)) {
+    let lote = []; const cierra = () => { if (lote.length > 1) sal.push({ ids: lote.map(p => p.id), sub: subDe(lote[0], cats).n, colores: [...new Set(lote.map(p => COLOR[p.c1].n.toLowerCase()))], est: lote[0].est, f: [lote[0].f, lote.at(-1).f] }); };
+    for (const p of xs.sort((a, b) => a.f - b.f)) { if (lote.length && p.f - lote[0].f > 1) { cierra(); lote = []; } lote.push(p); }
+    cierra();
+  }
+  return sal.sort((a, b) => b.ids.length - a.ids.length);
+}
+function pocoUso(act, ahora) {
+  const dias = new Set(act.flatMap(p => p.usos)).size, desde = n => hoyISO(new Date(+ahora - n * DIA)), sal = [];
+  for (const p of act) {
+    const ult = p.usos.at(-1), edad = Math.floor((ahora - p.alta) / DIA);
+    if (p.frec === 'poco' && !(ult >= desde(60))) sal.push({ id: p.id, dato: `La marcaste «casi nunca» y ${ult ? 'su último uso fue el ' + ult.split('-').reverse().join('/') : 'no tiene usos registrados'}.` });
+    else if (dias >= 10 && edad > 180 && !(ult >= desde(180))) sal.push({ id: p.id, dato: `Sin usos en 180 días, con ${dias} días de uso registrados en el armario.` });
+  }
+  return sal;
+}
+function noEncajan(P, ns) {
+  const usadas = new Set(ns.flat().map(x => x.id)), sal = [];
+  const socios = { base: [['abajo', 'traje'], ['calzado']], medio: [['abajo'], ['calzado']], abajo: [['base', 'medio'], ['calzado']], traje: [['base'], ['calzado']], calzado: [['base', 'medio'], ['abajo', 'traje']], entero: [['calzado']] };
+  for (const x of P) {
+    if (usadas.has(x.id)) continue;
+    if (!socios[x.h] || x.h === 'medio') { if (ns.some(c => puedeLlevar(c, x) && c.every(y => !choque(x, y)) && c.reduce((m, y) => m & y.t, x.t))) continue; }
+    let dato = '';
+    for (const hs of socios[x.h] || [['base', 'medio'], ['abajo', 'traje'], ['calzado']]) {
+      const xs = P.filter(y => hs.includes(y.h)), m = {}; let bien = 0;
+      for (const y of xs) { const k = choque(x, y); k ? m[k] = (m[k] || 0) + 1 : bien++; }
+      if (!bien && xs.length) { dato = `Choca con tus ${xs.length} ${PLURAL[hs[0]]}: ${Object.entries(m).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${n} por ${k}`).join(', ')}.`; break; }
+    }
+    sal.push({ id: x.id, dato: dato || `Encaja por separado, pero ninguno de tus ${ns.length} conjuntos cumple todas las reglas con ella.` });
+  }
+  return sal;
+}
+// Simula añadir prendas tipo y cuenta los conjuntos nuevos. Devuelve 3, de categorías distintas si es posible.
+const SOCIOS = { base: ['abajo', 'traje', 'calzado'], medio: ['abajo', 'calzado'], abajo: ['base', 'medio', 'calzado'], traje: ['base', 'calzado'], entero: ['calzado'], calzado: ['base', 'medio', 'abajo', 'traje', 'entero'] };
+const COL_TIPO = { calzado: 'negro,marron,blanco', def: 'blanco,negro,gris-claro,gris-oscuro,marino,beige,celeste,burdeos,oliva' };
+function compras(P, ns, cats, ocs, recuento) {
+  const de = h => P.filter(p => p.h === h), ext = de('exterior');
+  const abriga = (c, x) => puedeLlevar(c, x) && c.every(y => !choque(x, y)) && c.reduce((m, y) => m & y.t, x.t) & 6;
+  const frios = ns.filter(c => !c[0].d && c.reduce((m, y) => m & y.t, 6)), sinCapa = frios.filter(c => !ext.some(x => abriga(c, x)));
+  const mejor = [];
+  for (const cat of cats) {
+    if (recuento.find(r => r.id === cat.id).estado === 'sobrecargada') continue; // no se recomienda comprar donde ya sobra
+    for (const s of cat.subs) {
+      let top = null;
+      if (s.d || s.h === 'accesorio' || s.h === 'sobre') continue;
+      for (const id of (s.c || COL_TIPO[s.h] || COL_TIPO.def).split(',').filter(c => COLOR[c])) {
+        const x = ligera({ id: '*', cat: cat.id, sub: s.id, c1: id, est: 'liso', temp: s.t, f: s.f }, cats);
+        if (P.some(p => p.cat === cat.id && p.sub === s.id && !p.e && COLORES[p.c].fam === COLOR[id].fam && Math.abs(p.f - s.f) <= 1)) continue; // ya tienes una igual
+        const nuevos = s.h === 'exterior' ? sinCapa.filter(c => abriga(c, x)) : nucleos([...P.filter(p => SOCIOS[x.h].includes(p.h)), x], ocs);
+        if (nuevos.length && (!top || nuevos.length > top.nuevos)) top = { cat: cat.id, sub: s.n, h: s.h, color: id, nuevos: nuevos.length, antes: ns.length, frios: frios.length, ej: nuevos.reduce((a, b) => puntos(b) > puntos(a) ? b : a).filter(y => y !== x).map(y => y.id) };
+      }
+      if (top) mejor.push(top);
+    }
+  }
+  mejor.sort((a, b) => b.nuevos - a.nuevos);
+  const una = mejor.filter((m, i) => mejor.findIndex(x => x.cat === m.cat) === i);
+  return [...una, ...mejor.filter(m => !una.includes(m))].slice(0, 3).sort((a, b) => b.nuevos - a.nuevos);
+}
+
+// ----- Importar desde una IA -----
+const ALIAS = { gris: 'gris-claro', 'azul oscuro': 'marino', navy: 'marino', denim: 'vaquero', kaki: 'oliva', caqui: 'oliva', verde: 'verde', 'blanco roto': 'crudo', crema: 'crudo', granate: 'burdeos', 'azul claro': 'celeste', tostado: 'camel', multicolor: '' };
+const busca = (v, lista) => { const k = norm(v); return k ? lista.find(x => norm(x.id) === k || norm(x.n) === k) : undefined; };
+const colorDe = v => (busca(v, COLORES) || COLOR[ALIAS[norm(v)]])?.id || '';
+const claveDe = (v, o) => Object.keys(o).find(k => norm(k) === norm(v) || norm(o[k]) === norm(v));
+function sacarJSON(texto) {
+  const t = String(texto).replace(/^\uFEFF/, ''), a = t.search(/[[{]/), b = Math.max(t.lastIndexOf(']'), t.lastIndexOf('}'));
+  if (a < 0 || b < a) throw new Error('No encuentro ninguna lista en el texto. Copia la respuesta completa de la IA.');
+  const c = t.slice(a, b + 1);
+  for (const x of [c, c.replace(/[“”]/g, '"').replace(/,\s*([\]}])/g, '$1')]) try { return JSON.parse(x); } catch { }
+  throw new Error('La lista está cortada o mal escrita. Pide a la IA: «Repite el JSON completo, sin comentarios».');
+}
+function leerIA(texto, cats) {
+  const j = typeof texto === 'string' ? sacarJSON(texto) : texto, xs = Array.isArray(j) ? j : j.prendas;
+  if (!Array.isArray(xs) || !xs.length) throw new Error('El texto no contiene la lista «prendas».');
+  const avisos = [], prendas = xs.filter(x => x && typeof x === 'object').map((x, i) => {
+    const cat = busca(x.categoria, cats) || cats.find(c => busca(x.subcategoria, c.subs)), s = cat && busca(x.subcategoria, cat.subs), quien = x.nombre || 'Prenda ' + (i + 1);
+    const ts = [].concat(x.temporada ?? []).join(' '), temp = /todo|all/i.test(ts) ? 'vei' : Object.keys(TEMP).filter(k => norm(ts).includes(TEMP[k]) || (k === 'e' && /primavera|otono/.test(norm(ts)))).join('');
+    const p = { nombre: x.nombre, cat: cat?.id, sub: s?.id, c1: colorDe(x.color_principal), c2: colorDe(x.color_secundario), est: claveDe(x.estampado, ESTAMPADOS), temp, f: x.formalidad, estado: claveDe(x.estado, ESTADOS), frec: claveDe(x.frecuencia_uso, FRECUENCIAS), notas: x.notas };
+    if (!cat) avisos.push(`${quien}: categoría «${x.categoria ?? ''}» desconocida`); if (!p.c1) avisos.push(`${quien}: color «${x.color_principal ?? ''}» desconocido`);
+    return { foto: Math.round(+x.foto) || 0, p };
+  });
+  return { prendas, avisos };
+}
+const EJEMPLO_IA = { prendas: [
+  { foto: 1, nombre: 'Camisa oxford celeste', categoria: 'Camisas y polos', subcategoria: 'Camisa informal', color_principal: 'Celeste', color_secundario: '', estampado: 'Liso', temporada: ['verano', 'entretiempo', 'invierno'], formalidad: 3, notas: '' },
+  { foto: 2, nombre: 'Americana marino de cuadros', categoria: 'Chaquetas y abrigos', subcategoria: 'Americana', color_principal: 'Azul marino', color_secundario: 'Gris claro', estampado: 'Cuadros', temporada: ['entretiempo', 'invierno'], formalidad: 4, notas: 'Botones marrones' }] };
+const promptIA = cats => `Eres un catalogador de ropa. Te adjunto fotos de mis prendas. Cada prenda lleva un número: el que aparece impreso en la esquina de su foto; si no hay número impreso, usa el orden en que he adjuntado las fotos, empezando por 1.
+
+Devuelve SOLO un JSON válido, sin explicaciones, con una entrada por prenda y este esquema:
+
+{ "prendas": [ {
+  "foto": número de la foto,
+  "nombre": texto corto y reconocible,
+  "categoria": una de las categorías de la lista,
+  "subcategoria": una de las subcategorías de esa categoría,
+  "color_principal": un color de la lista,
+  "color_secundario": un color de la lista o "",
+  "estampado": ${Object.values(ESTAMPADOS).map(x => `"${x}"`).join(' | ')},
+  "temporada": lista con uno o varios de "verano", "entretiempo", "invierno",
+  "formalidad": 1 (muy informal), 2 (informal), 3 (arreglado), 4 (formal) o 5 (gala),
+  "notas": detalles útiles o ""
+} ] }
+
+Categorías y subcategorías:
+${cats.map(c => `- ${c.n}: ${c.subs.map(s => s.n).join(', ')}`).join('\n')}
+
+Colores: ${COLORES.map(c => c.n).join(', ')}.
+
+Reglas:
+- Copia categorías, subcategorías y colores exactamente como están escritos.
+- Si dudas entre dos opciones, elige la más probable y dilo en "notas".
+- No inventes marcas ni tejidos que no se vean.
+- Incluye todas las prendas, sin cortar la lista.
+
+Ejemplo con 2 prendas:
+${JSON.stringify(EJEMPLO_IA, null, 2)}`;
+</script>
+<script>
+// ===== PANTALLA Y ALMACENAMIENTO =====
+const $ = s => document.querySelector(s), E = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const ICO = {
+  percha: '<path d="M12 8.5c0-1.6 2.2-1.6 2.2-3.4A2.2 2.2 0 0 0 9.8 5M12 8.5 21 16a1.5 1.5 0 0 1-1 2.6H4A1.5 1.5 0 0 1 3 16z"/>', conj: '<path d="M8 3 3 6l2 4 2-1v4h10V9l2 1 2-4-5-3c-1 2.5-7 2.5-8 0zM8 13v8h3l1-5 1 5h3v-8"/>',
+  cinta: '<path d="M2 8h20v8H2zM6 8v3M10 8v4.5M14 8v3M18 8v4.5"/>', ajustes: '<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>', mas: '<path d="M12 5v14M5 12h14"/>',
+  x: '<path d="m6 6 12 12M18 6 6 18"/>', cor: '<path d="M12 20S4 15 4 9.2A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 8 2.2C20 15 12 20 12 20z"/>', ok: '<path d="m5 12.5 4.5 4.5L19 7.5"/>', filtro: '<path d="M4 6h16M7 12h10M10 18h4"/>', camara: '<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/>', chispa: '<path d="M4 5h16v14H4zM8 9h8M8 12h8M8 15h5"/>', ir: '<path d="m9 5 7 7-7 7"/>', basura: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>', otra: '<path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/>' };
+const ico = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICO[n]}</svg>`;
+const SIL = {
+  base: 'M8 3 2 6.5l2 5 2.5-1V21h11V10.5l2.5 1 2-5L16 3c-1 2.5-7 2.5-8 0z', medio: 'M8 3 3 6 1.5 18l3 .5L6.5 11v10h11V11l2 7.5 3-.5L21 6l-5-3c-1 2-7 2-8 0z', abajo: 'M7 2h10l1.5 20h-5L12 9l-1.5 13h-5z',
+  calzado: 'M2 8c2 1.5 4 1.5 6 0l5 5c2 1.5 9 1 9 4v2H2z', exterior: 'M8 2 3 5 2 19h3.5l.5-7v10h5.5V8L8 2zm8 0 5 3 1 14h-3.5l-.5-7v10h-5.5V8L16 2z', traje: 'M8 1 4 3 3 13h2.5v1H11V6L8 1zm8 0 4 2 1 10h-2.5v1H13V6l3-5zM6 15h12l.5 8H13l-1-5-1 5H5.5z', accesorio: 'M2 9h20v6H2zM9 7h7v10H9z' };
+SIL.sobre = SIL.exterior; SIL.entero = SIL.traje;
+
+// --- Base de datos del dispositivo (IndexedDB). Las fotos van como bytes, aparte de los datos.
+let db;
+const abrirDB = () => new Promise((ok, mal) => { const r = indexedDB.open('armario', 1); r.onupgradeneeded = () => { for (const s of ['prendas', 'fotos', 'conjuntos', 'ajustes']) r.result.createObjectStore(s, { keyPath: 'id' }); }; r.onsuccess = () => ok(r.result); r.onerror = () => mal(r.error); });
+// Una sola operación «todo o nada»: si algo falla, no queda nada a medias.
+const tx = (tiendas, fn) => new Promise((ok, mal) => { const t = db.transaction(tiendas, 'readwrite'); t.oncomplete = () => ok(); t.onerror = t.onabort = () => mal(t.error); try { fn(s => t.objectStore(s)); } catch (e) { t.abort(); mal(e); } });
+const todo = s => new Promise((ok, mal) => { const r = db.transaction(s).objectStore(s).getAll(); r.onsuccess = () => ok(r.result); r.onerror = () => mal(r.error); });
+
+const S = { prendas: [], conj: [], aj: null, url: {} };
+const AJ0 = () => ({ id: 'aj', v: VERSION, cats: structuredClone(CATS0), ocs: structuredClone(OCAS0), copia: 0, cambio: 0, num: 0 });
+const V = { tab: 'armario', q: '', cat: '', orden: 'recientes', arch: false, fcol: '', ftemp: '', ff: '', fest: '', oc: 'diario', temp: temporadaDe(), form: 0, fija: '', ver: 'ideas', ideas: null, vistos: new Set() };
+const P = id => S.prendas.find(p => p.id === id), nom = p => nombreDe(p, S.aj.cats), nuevoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
+async function guardaPrendas(ps, foto) {
+  S.aj.cambio = Date.now();
+  await tx(['prendas', 'fotos', 'ajustes'], s => { ps.forEach(p => s('prendas').put(p)); if (foto) s('fotos').put(foto); s('ajustes').put(S.aj); });
+  for (const p of ps) { const i = S.prendas.findIndex(x => x.id === p.id); i < 0 ? S.prendas.push(p) : S.prendas[i] = p; }
+  if (foto) ponURL(foto);
+  V.ideas = null;
+}
+const guardaAj = () => { V.ideas = null; return tx(['ajustes'], s => s('ajustes').put(S.aj)); };
+function ponURL(f) { if (S.url[f.id]) URL.revokeObjectURL(S.url[f.id]); S.url[f.id] = URL.createObjectURL(new Blob([f.b], { type: 'image/jpeg' })); }
+
+// --- Fotos: se reducen a 900 px antes de guardar
+async function abrirImagen(file) { const u = URL.createObjectURL(file), im = new Image(); try { im.src = u; await im.decode(); return im; } catch { throw new Error('No puedo leer una de las fotos. Usa JPG, PNG o una foto de la fototeca.'); } finally { setTimeout(() => URL.revokeObjectURL(u), 5e3); } }
+const aBytes = (cv, q) => new Promise((ok, mal) => cv.toBlob(b => b ? b.arrayBuffer().then(ok, mal) : mal(new Error('No se pudo preparar la foto.')), 'image/jpeg', q));
+async function comprimir(file) {
+  const im = await abrirImagen(file), k = Math.min(1, 900 / Math.max(im.naturalWidth, im.naturalHeight)), cv = document.createElement('canvas');
+  cv.width = Math.round(im.naturalWidth * k); cv.height = Math.round(im.naturalHeight * k);
+  const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height); x.drawImage(im, 0, 0, cv.width, cv.height);
+  const b = await aBytes(cv, .78); cv.width = 0; return b;
+}
+
+// --- Piezas de interfaz
+const foto = p => { const h = subDe(p, S.aj.cats)?.h || 'base'; return `<span class="foto">${p.foto && (p._url || S.url[p.id]) ? `<img src="${p._url || S.url[p.id]}" alt="" loading="lazy">` : `<svg class="sil" viewBox="0 0 24 24" aria-hidden="true"><path fill="${COLOR[p.c1]?.hex || 'none'}" d="${SIL[h]}"/></svg>`}${p.pend && p.num ? `<span class="num">${p.num}</span>` : ''}</span>`; };
+const tarjeta = (p, extra = '') => `<button class="pr" data-a="abrir" data-v="${E(p.id)}">${foto(p)}<b>${E(nom(p))}</b>${extra}</button>`;
+const chip = (a, v, txt, on, extra = '') => `<button class="chip" data-a="${a}" data-v="${E(v)}" aria-pressed="${!!on}">${E(txt)}${extra}</button>`;
+const opc = (o, v) => o.map(([k, t]) => `<option value="${E(k)}"${String(k) === String(v) ? ' selected' : ''}>${E(t)}</option>`).join('');
+let tT;
+function toast(txt, accion, fn) {
+  const t = $('#toast'); clearTimeout(tT); if (t.matches(':popover-open')) t.hidePopover();
+  t.innerHTML = `<span>${E(txt)}</span>${accion ? `<button>${E(accion)}</button>` : ''}`; if (accion) t.lastChild.onclick = () => { t.hidePopover(); fn(); };
+  t.showPopover(); tT = setTimeout(() => t.matches(':popover-open') && t.hidePopover(), accion ? 7000 : 3800);
+}
+function hoja(titulo, cuerpo, pie = '') { const h = $('#hoja'); h.innerHTML = `<div class="hcab"><h2 tabindex="-1" autofocus>${E(titulo)}</h2><button class="ico" data-a="cerrar" aria-label="Cerrar">${ico('x')}</button></div><div class="hcue">${cuerpo}</div>${pie ? `<div class="hpie">${pie}</div>` : ''}`; if (!h.open) h.showModal(); h.querySelector('.hcue').scrollTop = 0; }
+const cerrarHoja = () => { $('#hoja').close(); F = null; pinta(); };
+function confirma(titulo, txt, si, peligro) {
+  return new Promise(ok => { const d = $('#conf'); d.innerHTML = `<div class="hcue"><h2 style="margin-top:4px" tabindex="-1" autofocus>${E(titulo)}</h2><p>${E(txt)}</p></div><div class="hpie"><button class="btn" value="">Cancelar</button><button class="btn ${peligro ? 'peligro' : 'pri'}" value="1">${E(si)}</button></div>`; d.returnValue = ''; d.onclick = e => { const b = e.target.closest('button'); if (b) d.close(b.value); }; d.onclose = () => ok(d.returnValue === '1'); d.showModal(); });
+}
+const esIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+const instalada = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+
+function pinta() {
+  for (const b of document.querySelectorAll('nav [data-a=tab]')) b.dataset.v === V.tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current');
+  $('main').innerHTML = { armario: vArmario, combinar: vCombinar, analisis: vAnalisis, ajustes: vAjustes }[V.tab]();
+}
+
+// --- Armario
+function filtradas() {
+  const q = norm(V.q), c = S.aj.cats;
+  const xs = S.prendas.filter(p => !p.pend && p.arch === V.arch && (!V.cat || p.cat === V.cat) && (!V.fcol || p.c1 === V.fcol || p.c2 === V.fcol) && (!V.ftemp || p.temp.includes(V.ftemp)) && (!V.ff || p.f === +V.ff) && (!V.fest || p.estado === V.fest)
+    && (!q || q.split(' ').every(w => norm([nom(p), subDe(p, c).n, catDe(p, c).n, COLOR[p.c1].n, COLOR[p.c2]?.n, ESTAMPADOS[p.est], p.notas].join(' ')).includes(w))));
+  const o = { recientes: (a, b) => b.alta - a.alta, nombre: (a, b) => nom(a).localeCompare(nom(b), 'es'), color: (a, b) => COLOR[a.c1].i - COLOR[b.c1].i, formal: (a, b) => b.f - a.f, mas: (a, b) => b.usos.length - a.usos.length, menos: (a, b) => a.usos.length - b.usos.length }[V.orden];
+  return xs.sort(o);
+}
+const rejilla = () => { const xs = filtradas(); return xs.length ? `<div class="grid">${xs.map(p => tarjeta(p, p.usos.length ? `<i>${p.usos.length} ${p.usos.length === 1 ? 'uso' : 'usos'}</i>` : '')).join('')}</div>` : `<div class="vacio"><h3>${V.arch ? 'No hay prendas archivadas con estos filtros' : 'Ninguna prenda coincide'}</h3><p>Cambia la búsqueda o quita los filtros.</p><button class="btn" data-a="limpiafiltros">Quitar filtros</button></div>`; };
+function vArmario() {
+  const pend = S.prendas.filter(p => p.pend), act = S.prendas.filter(p => !p.pend && !p.arch), arch = S.prendas.filter(p => !p.pend && p.arch).length, nf = [V.fcol, V.ftemp, V.ff, V.fest, V.arch].filter(Boolean).length;
+  let h = '';
+  if (esIOS && !instalada) h += `<div class="aviso urge"><h3>Instálala antes de meter ropa</h3><p>Estás en Safari. Lo que guardes aquí no pasará al icono de inicio. Pulsa ••• y Compartir, «Añadir a pantalla de inicio» y ábrela desde ahí.</p></div>`;
+  h += `<div class="cab"><h1>Armario</h1><span class="sub">${act.length} ${act.length === 1 ? 'prenda' : 'prendas'}</span></div>`;
+  if (S.prendas.length >= 5 && S.aj.cambio > S.aj.copia && Date.now() - S.aj.copia > 14 * DIA) h += `<div class="aviso"><h3>Toca hacer copia de seguridad</h3><p>${S.aj.copia ? 'La última es del ' + new Date(S.aj.copia).toLocaleDateString('es') + '.' : 'Todavía no has hecho ninguna.'}</p><button class="btn" data-a="copia">Hacer copia</button></div>`;
+  if (pend.length) h += `<div class="aviso"><h3>${pend.length} ${pend.length === 1 ? 'foto sin clasificar' : 'fotos sin clasificar'}</h3><p>No cuentan en combinaciones ni en el análisis hasta que tengan categoría y color.</p><div class="tira">${pend.slice(0, 12).map(p => tarjeta(p)).join('')}</div><div class="acc"><button class="btn pri" data-a="cola">Clasificar</button><button class="btn" data-a="ia">Con una IA</button></div></div>`;
+  if (!act.length && !arch) return h + (pend.length ? '' : `<div class="vacio"><svg class="sil" viewBox="0 0 24 24" aria-hidden="true"><path d="${SIL.base}"/></svg><h3>Tu armario está vacío</h3><p>Haz una foto a una prenda, o elige varias de golpe y clasifícalas después.</p><button class="btn pri" data-a="mas">Añadir prendas</button><p style="margin-top:22px"><button class="btn" data-a="copia">Recuperar una copia</button></p></div>`);
+  h += `<div class="fila"><input class="campo crece" type="search" data-i="q" value="${E(V.q)}" placeholder="Buscar: camisa azul lino" aria-label="Buscar prendas"><button class="btn" data-a="filtros" aria-label="Filtros y orden">${ico('filtro')}${nf || ''}</button></div>
+  <div class="chips desliza" style="margin-top:10px">${chip('cat', '', 'Todas', !V.cat)}${S.aj.cats.map(c => { const n = S.prendas.filter(p => !p.pend && p.arch === V.arch && p.cat === c.id).length; return n ? chip('cat', c.id, c.n, V.cat === c.id, `<small>${n}</small>`) : ''; }).join('')}</div><div id="rej">${rejilla()}</div>`;
+  return h;
+}
+const sel = (k, et, o) => `<label class="et" style="margin-bottom:14px">${et}<select class="campo" data-f="${k}">${opc(o, V[k])}</select></label>`;
+function hFiltros() {
+  hoja('Filtros y orden', sel('orden', 'Ordenar por', [['recientes', 'Más recientes'], ['nombre', 'Nombre'], ['color', 'Color'], ['formal', 'Más formales primero'], ['mas', 'Más usadas'], ['menos', 'Menos usadas']]) + sel('fcol', 'Color', [['', 'Cualquiera'], ...COLORES.map(c => [c.id, c.n])]) + sel('ftemp', 'Temporada', [['', 'Cualquiera'], ...Object.entries(TEMP).map(([k, v]) => [k, v[0].toUpperCase() + v.slice(1)])]) + sel('ff', 'Formalidad', [['', 'Cualquiera'], ...[1, 2, 3, 4, 5].map(n => [n, `${n} · ${FORMAL[n]}`])]) + sel('fest', 'Estado', [['', 'Cualquiera'], ...Object.entries(ESTADOS)]) +
+    `<div class="chips">${chip('verarch', '', 'Ver archivadas', V.arch)}</div>`, `<button class="btn" data-a="limpiafiltros">Quitar todos</button><button class="btn pri" data-a="cerrar">Ver prendas</button>`);
+}
+
+// --- Ficha
+let F = null, cola = [];
+function ficha(p, nueva) { F = { ...p, _nueva: nueva, _tf: !nueva && !p.pend, _tt: !nueva && !p.pend, _ab: false, _foto: null, _url: S.url[p.id] }; pintaFicha(); }
+function pintaFicha(mantener) {
+  const y = mantener ? $('#hoja .hcue')?.scrollTop : 0, c = S.aj.cats, cat = catDe(F, c), ex = !F._nueva && !F.pend, i = cola.indexOf(F.id);
+  const cuerpo = `<div class="fpeq">${foto({ ...F, foto: !!F._url })}<div class="crece"><input class="campo" data-k="nombre" value="${E(F.nombre)}" maxlength="80" placeholder="${F._url ? 'Nombre (opcional)' : 'Nombre'}" aria-label="Nombre"><label class="btn">${ico('camara')}${F._url ? 'Cambiar' : 'Poner foto'}<input class="oculto" type="file" accept="image/*" data-u="foto"></label>${ex ? `<p class="sub" style="margin-top:8px">${F.usos.length ? `${F.usos.length} ${F.usos.length === 1 ? 'uso' : 'usos'}, último el ${F.usos.at(-1).split('-').reverse().join('/')}` : 'Sin usos registrados'}</p>` : ''}</div></div>
+  <div class="bl"><h3>Categoría</h3><div class="chips">${c.map(x => chip('f-cat', x.id, x.n, F.cat === x.id)).join('')}</div></div>
+  ${cat ? `<div class="bl"><h3>Tipo</h3><div class="chips">${cat.subs.map(x => chip('f-sub', x.id, x.n, F.sub === x.id)).join('')}</div></div>` : ''}
+  <div class="bl"><h3>Color principal</h3>${paleta('c1')}</div>
+  <details ${F._ab ? 'open' : ''}><summary>Más detalles</summary>
+  <div class="bl"><h3>Temporada</h3><div class="chips">${Object.entries(TEMP).map(([k, v]) => chip('f-temp', k, v[0].toUpperCase() + v.slice(1), F.temp.includes(k))).join('')}</div></div>
+  <div class="bl"><h3>Formalidad <small>${FORMAL[F.f]}</small></h3><div class="seg">${[1, 2, 3, 4, 5].map(n => `<button data-a="f-f" data-v="${n}" aria-pressed="${F.f === n}" aria-label="${n}, ${FORMAL[n]}">${n}</button>`).join('')}</div></div>
+  <div class="bl"><h3>Estampado</h3><div class="chips">${Object.entries(ESTAMPADOS).map(([k, v]) => chip('f-est', k, v, F.est === k)).join('')}</div></div>
+  <div class="bl"><h3>Color secundario</h3>${paleta('c2')}</div>
+  <div class="bl"><h3>Estado <small>«Por arreglar» no sale en combinaciones</small></h3><div class="chips">${Object.entries(ESTADOS).map(([k, v]) => chip('f-estado', k, v, F.estado === k)).join('')}</div></div>
+  <div class="bl"><h3>¿Cuánto la usas?</h3><div class="chips">${Object.entries(FRECUENCIAS).map(([k, v]) => chip('f-frec', k, v, F.frec === k)).join('')}</div></div>
+  <div class="bl"><h3>Notas</h3><textarea class="campo" data-k="notas" maxlength="1000" aria-label="Notas">${E(F.notas)}</textarea></div></details>
+  ${F._nueva ? '' : `<div class="bl chips">${ex && !F.arch ? `<button class="btn" data-a="f-fijar">${ico('conj')}Completar conjunto</button><button class="btn" data-a="f-uso">${ico('ok')}${F.usos.includes(hoyISO()) ? 'Quitar uso de hoy' : 'Usada hoy'}</button>` : ''}${ex ? `<button class="btn" data-a="f-arch">${F.arch ? 'Devolver al armario' : 'Archivar'}</button>` : ''}<button class="btn peligro" data-a="f-borrar">${ico('basura')}Borrar</button></div>`}`;
+  hoja(i >= 0 && cola.length > 1 ? `Foto ${i + 1} de ${cola.length}` : F._nueva ? 'Prenda nueva' : F.pend ? 'Clasificar' : 'Prenda', cuerpo, (i >= 0 && i < cola.length - 1 ? `<button class="btn" data-a="f-saltar">Saltar</button>` : '') + `<button class="btn pri" data-a="f-guardar">${i >= 0 && i < cola.length - 1 ? 'Guardar y siguiente' : 'Guardar'}</button>`);
+  $('#hoja details').ontoggle = e => F && (F._ab = e.target.open);
+  if (mantener) $('#hoja .hcue').scrollTop = y;
+}
+const paleta = k => `<div class="cols">${k === 'c2' ? `<button data-a="f-c2" data-v="" aria-pressed="${!F.c2}"><span></span>Ninguno</button>` : ''}${COLORES.map(c => `<button data-a="f-${k}" data-v="${c.id}" aria-pressed="${F[k] === c.id}"><span style="background:${c.hex}"></span>${c.n}</button>`).join('')}</div>`;
+function porDefecto() { const s = subDe(F, S.aj.cats); if (!F._tf) F.f = s.f; if (!F._tt) F.temp = s.t; }
+async function guardarFicha() {
+  if (!F.nombre.trim() && !F._url) return toast('Falta una foto o un nombre.');
+  if (!F.cat) return toast('Elige una categoría.'); if (!F.c1) return toast('Elige el color principal.');
+  const p = limpiar({ ...F, foto: !!F._url }, S.aj.cats), b = F._foto;
+  await guardaPrendas([p], b && { id: p.id, b });
+  const i = cola.indexOf(p.id);
+  if (i >= 0 && i < cola.length - 1) { ficha(P(cola[i + 1])); toast('Guardada: ' + nom(p)); } else { cola = []; cerrarHoja(); toast('Guardada: ' + nom(p)); }
+}
+async function fotosNuevas(files) {
+  const ids = [], malas = []; cola = [];
+  for (const [i, f] of files.entries()) {
+    hoja('Preparando fotos', `<p>${i + 1} de ${files.length}</p>`);
+    try { const id = nuevoId(), b = await comprimir(f); S.aj.num++; await guardaPrendas([limpiar({ id, foto: true, num: S.aj.num }, S.aj.cats)], { id, b }); ids.push(id); } catch (e) { malas.push(f.name + ': ' + mensaje(e)); }
+  }
+  if (!ids.length) { cerrarHoja(); return toast(malas[0] || 'No se añadió ninguna foto.'); }
+  if (ids.length === 1) { cola = ids; ficha(P(ids[0])); }
+  else hoja(`${ids.length} fotos guardadas`, `<p>Están en «sin clasificar». Puedes dejarlo aquí y seguir otro día.</p>${malas.length ? `<p class="sub">No se pudieron leer ${malas.length}.</p>` : ''}<div class="bl" style="display:grid;gap:10px"><button class="btn pri" data-a="cola">Clasificar a mano</button><button class="btn" data-a="ia">Clasificar con una IA</button><button class="btn" data-a="cerrar">Más tarde</button></div>`);
+  if (malas.length && ids.length === 1) toast(`${malas.length} fotos no se pudieron leer.`);
+}
+const hMas = () => hoja('Añadir', `<div style="display:grid;gap:10px"><label class="btn pri">${ico('camara')}Hacer o elegir fotos<input class="oculto" type="file" accept="image/*" multiple data-u="varias"></label><button class="btn" data-a="sinfoto">Añadir sin foto</button><button class="btn" data-a="ia">${ico('chispa')}Clasificar con una IA</button></div><p class="sub" style="margin-top:14px">Puedes elegir muchas fotos a la vez. Una prenda por foto, sobre fondo liso.</p>`);
+
+// --- IA: láminas numeradas (9 fotos por imagen) para no depender del orden en que se adjuntan
+let laminas = [];
+async function hIA() {
+  const pend = S.prendas.filter(p => p.pend && p.foto && p.num).sort((a, b) => a.num - b.num); laminas = [];
+  hoja('Clasificar con una IA', `<ol class="pasos"><li>${pend.length ? `<b>Comparte tus ${pend.length} fotos numeradas</b> con la IA que uses (Claude, ChatGPT, Gemini). Van en láminas de 9.<br><button class="btn" id="blam" data-a="laminas" disabled>Preparando láminas…</button>` : 'Primero añade fotos desde el botón +. Si ya tienes la lista, salta al paso 3.'}</li>
+  <li><b>Pega este texto</b> en la IA, junto a las láminas.<br><button class="btn" data-a="copiaprompt">Copiar texto</button></li><li><b>Copia su respuesta</b> y pégala aquí.<textarea class="campo" id="json" placeholder='{ "prendas": [ … ] }' aria-label="Respuesta de la IA"></textarea><label class="btn">Elegir un archivo<input class="oculto" type="file" accept=".json,.txt,application/json,text/plain" data-u="json"></label></li></ol>`, `<button class="btn pri" data-a="importaria">Revisar e importar</button>`);
+  if (!pend.length) return;
+  const hechas = [];
+  for (let i = 0; i < pend.length; i += 9) hechas.push(await lamina(pend.slice(i, i + 9), i / 9 + 1));
+  laminas = hechas; const b = $('#blam'); if (b) { b.disabled = false; b.textContent = `Compartir ${laminas.length} ${laminas.length === 1 ? 'lámina' : 'láminas'}`; }
+}
+async function lamina(ps, n) {
+  const T = 500, cv = document.createElement('canvas'), x = cv.getContext('2d'); cv.width = T * Math.min(3, ps.length); cv.height = T * Math.ceil(ps.length / 3); x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height);
+  for (const [i, p] of ps.entries()) {
+    const im = new Image(); im.src = S.url[p.id]; await im.decode();
+    const X = i % 3 * T, Y = Math.floor(i / 3) * T, k = Math.min((T - 12) / im.width, (T - 12) / im.height); x.drawImage(im, X + (T - im.width * k) / 2, Y + (T - im.height * k) / 2, im.width * k, im.height * k);
+    x.font = '700 52px sans-serif'; const w = x.measureText(p.num).width + 36; x.fillStyle = '#f6c915'; x.fillRect(X + 6, Y + 6, w, 68); x.fillStyle = '#000'; x.fillText(p.num, X + 24, Y + 59);
+  }
+  return new File([await aBytes(cv, .85)], `lamina-${n}.jpg`, { type: 'image/jpeg' });
+}
+async function entregar(files) { // Compartir en iPhone/iPad; descarga normal en Mac
+  if (esIOS && navigator.canShare?.({ files })) { try { await navigator.share({ files }); return true; } catch (e) { if (e.name === 'AbortError') return false; throw e; } }
+  for (const f of files) { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); await new Promise(r => setTimeout(r, 250)); }
+  return true;
+}
+async function importarIA() {
+  const { prendas, avisos } = leerIA($('#json').value, S.aj.cats), listas = []; let ya = 0, sinFoto = 0; const usadas = new Set();
+  for (const { foto: n, p } of prendas) {
+    const d = n && S.prendas.find(x => x.num === n);
+    if (d && (!d.pend || usadas.has(d.id))) { ya++; continue; }
+    if (d) usadas.add(d.id); else sinFoto++;
+    listas.push(limpiar(d ? { ...d, ...p } : { ...p, id: nuevoId(), nombre: p.nombre || 'Prenda importada' }, S.aj.cats));
+  }
+  if (!listas.length) return toast('Esas fotos ya estaban clasificadas; no hay nada que importar.');
+  const inc = listas.filter(p => p.pend).length, det = [`Clasificadas: ${listas.length - inc}.`, inc && `Sin clasificar: ${inc} (${avisos.slice(0, 3).join('; ')}).`, sinFoto && `Sin foto: ${sinFoto}.`, ya && `Se saltan ${ya}: ya estaban clasificadas o repiten número.`].filter(Boolean).join(' ');
+  if (!await confirma(`Importar ${listas.length} ${listas.length === 1 ? 'prenda' : 'prendas'}`, det, 'Importar')) return;
+  await guardaPrendas(listas); V.tab = 'armario'; cerrarHoja(); toast(`${listas.length} prendas importadas.`);
+}
+
+// --- Combinar
+const vetados = () => new Set(S.conj.filter(c => c.tipo === 'desc').map(c => c.nucleo));
+function idear() {
+  const ayer = [0, 1, 2].map(n => hoyISO(new Date(Date.now() - n * DIA)));
+  const r = generar(S.prendas, S.aj.cats, S.aj.ocs, { oc: V.oc, temp: V.temp, form: +V.form, fija: V.fija, vetados: vetados(), vistos: V.vistos, recientes: new Set(S.prendas.filter(p => p.usos.some(d => ayer.includes(d))).map(p => p.id)) });
+  r.lista.forEach(c => V.vistos.add(c.nucleo)); V.ideas = r;
+}
+const idFav = ids => 'f:' + [...ids].sort().join('|');
+function conjunto(c) {
+  const ps = c.ids.map(P), fav = S.conj.some(x => x.id === idFav(c.ids)), usado = ps.every(p => p.usos.includes(hoyISO())), v = E(c.ids.join('|'));
+  return `<article class="conj"><div class="look n${ps.length}">${ps.map(p => tarjeta(p)).join('')}</div><p>${E(c.porque)}</p><div class="acc"><button class="btn ${fav ? 'on' : ''}" data-a="fav" data-v="${v}" aria-pressed="${fav}">${ico('cor')}${fav ? 'Favorita' : 'Guardar'}</button><button class="btn ${usado ? 'on' : ''}" data-a="usar" data-v="${v}" aria-pressed="${usado}">${usado ? 'Usado hoy' : 'Usar hoy'}</button>${V.ver === 'ideas' ? `<button class="btn" data-a="descartar" data-v="${E(c.nucleo)}">Descartar</button>` : ''}</div></article>`;
+}
+function vCombinar() {
+  const fija = V.fija && P(V.fija), favs = S.conj.filter(c => c.tipo === 'fav');
+  let h = `<div class="cab"><h1>Combinar</h1></div><div class="seg" style="margin-bottom:12px"><button data-a="ver" data-v="ideas" aria-pressed="${V.ver === 'ideas'}">Ideas</button><button data-a="ver" data-v="fav" aria-pressed="${V.ver === 'fav'}">Favoritas${favs.length ? ` (${favs.length})` : ''}</button></div>
+  <div class="seg">${Object.entries(TEMP).map(([k, v]) => `<button data-a="temp" data-v="${k}" aria-pressed="${V.temp === k}">${v[0].toUpperCase() + v.slice(1)}</button>`).join('')}</div>`;
+  if (V.ver === 'fav') {
+    const ok = favs.filter(c => c.ids.every(id => { const p = P(id); return p && util(p) && p.temp.includes(V.temp); })), n = favs.length - ok.length;
+    h += ok.length ? `<div class="conjuntos">${ok.map(conjunto).join('')}</div>` : `<div class="vacio"><h3>${favs.length ? 'Ninguna favorita para ' + TEMP[V.temp] : 'Aún no hay favoritas'}</h3><p>${favs.length ? 'Cambia la temporada para ver el resto.' : 'Guarda una idea con el corazón y la tendrás aquí.'}</p></div>`;
+    return h + (n && ok.length ? `<p class="sub" style="margin-top:14px">${n} ${n === 1 ? 'favorita oculta' : 'favoritas ocultas'}: de otra temporada o con prendas archivadas o por arreglar.</p>` : '');
+  }
+  h += `<div class="chips desliza" style="margin-top:10px">${S.aj.ocs.map(o => chip('oc', o.id, o.n, V.oc === o.id)).join('')}</div>
+  <div class="fila" style="margin-top:10px"><select class="campo crece" data-f="form" aria-label="Formalidad">${opc([[0, 'Cualquier formalidad'], ...[1, 2, 3, 4, 5].map(n => [n, `Formalidad ${n} · ${FORMAL[n]}`])], V.form)}</select>${fija ? '' : `<button class="btn" data-a="elegirfija">Fijar prenda</button>`}</div>`;
+  if (fija) h += `<div class="lin" style="border:0">${foto(fija)}<div class="crece"><h3>${E(nom(fija))}</h3><p>Fijada: sale en todas las ideas</p></div><button class="btn" data-a="soltar">Soltar</button></div>`;
+  if (!S.prendas.some(util)) return h + `<div class="vacio"><h3>Todavía no hay prendas para combinar</h3><p>Hace falta como mínimo una parte de arriba, una de abajo y un calzado.</p><button class="btn pri" data-a="mas">Añadir prendas</button></div>`;
+  if (!V.ideas) idear();
+  const r = V.ideas;
+  if (!r.lista.length) return h + `<div class="vacio"><h3>Sin combinaciones con estos filtros</h3><p>${E(r.motivo)}</p></div>`;
+  return h + `<p class="sub" style="margin-top:12px">${r.total <= r.lista.length ? `Con estos filtros solo ${r.total === 1 ? 'hay 1 conjunto posible' : `hay ${r.total} conjuntos posibles`}.` : `${r.lista.length} ideas de ${r.total} conjuntos posibles.`}</p><div class="conjuntos">${r.lista.map(conjunto).join('')}</div>${r.total > r.lista.length ? `<button class="btn pri ancho" style="margin-top:16px" data-a="otras">${ico('otra')}Otras ideas</button>` : ''}`;
+}
+async function usar(ids, quitar) {
+  const h = hoyISO(), ps = ids.map(P).filter(p => p.usos.includes(h) === !!quitar).map(p => ({ ...p, usos: quitar ? p.usos.filter(d => d !== h) : [...p.usos, h].sort() })), ideas = V.ideas;
+  if (ps.length) await guardaPrendas(ps); V.ideas = ideas; return ps.map(p => p.id);
+}
+
+// --- Análisis
+function vAnalisis() {
+  const r = analizar(S.prendas, S.aj.cats, S.aj.ocs), pend = S.prendas.filter(p => p.pend).length;
+  let h = `<div class="cab"><h1>Análisis</h1><span class="sub">${r.activas} prendas</span></div>`;
+  if (!r.activas) return h + `<div class="vacio"><h3>Nada que analizar todavía</h3><p>El recuento aparece con la primera prenda y el resto del análisis a partir de 5.</p><button class="btn pri" data-a="mas">Añadir prendas</button></div>`;
+  if (r.activas < 15) h += `<div class="aviso"><p style="margin:0">Con menos de 15 prendas, toma los avisos como orientativos: que una categoría salga «corta» puede ser solo ropa que aún no has registrado.</p></div>`;
+  if (pend) h += `<p class="sub">${pend} fotos sin clasificar no cuentan aquí.</p>`;
+  h += `<h2>Cuánto tienes de cada cosa</h2><p class="sub">La franja amarilla es tu rango objetivo. Toca una categoría para cambiarlo.</p>` + r.recuento.map(c => {
+    const top = Math.max(c.max * 1.4, c.hay * 1.1, 6), x = n => Math.min(100, n / top * 100).toFixed(1);
+    return `<button class="cat" data-a="edcat" data-v="${E(c.id)}"><h3>${E(c.n)}</h3><span class="est ${c.estado}">${c.estado}</span><span class="cinta" aria-hidden="true"><span class="rango" style="left:${x(c.min)}%;width:${x(c.max - c.min)}%"></span><span class="marcas" style="background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px ${100 / top}%) 0 0/100% 7px no-repeat"></span><span class="hay" style="left:clamp(15px,${x(c.hay)}%,calc(100% - 15px))">${c.hay}</span></span><span class="dato">Tienes ${c.hay}; objetivo ${c.min}-${c.max}${c.hay < c.min ? `. Faltan ${c.min - c.hay}` : c.hay > c.max ? `. Sobran ${c.hay - c.max}` : ''}.</span></button>`; }).join('');
+  if (r.activas < 5) return h + `<h2>El resto, a partir de 5 prendas</h2><p class="sub">Llevas ${r.activas}. Con tan pocas, hablar de duplicados o de qué comprar sería inventar.</p>`;
+  const lin = (id, dato) => { const p = P(id); return `<button class="lin" data-a="abrir" data-v="${E(id)}">${foto(p)}<span class="crece"><h3>${E(nom(p))}</h3><p>${E(dato)}</p></span>${ico('ir')}</button>`; };
+  h += `<h2>Las 3 compras que más desbloquean</h2><p class="sub">Simuladas una a una con tu ropa: se descartan las categorías sobrecargadas, el deporte y los accesorios.</p>` + (r.compras.length ? r.compras.map(c => `<div class="lin"><span class="foto"><svg class="sil" viewBox="0 0 24 24" aria-hidden="true"><path fill="${COLOR[c.color].hex}" d="${SIL[c.h]}"/></svg></span><div class="crece"><h3>${E(c.sub)} · ${COLOR[c.color].n.toLowerCase()}</h3><p>${c.h === 'exterior' ? `Abriga ${c.nuevos} de tus ${c.frios} conjuntos de frío que hoy no tienen capa exterior que encaje.` : `+${c.nuevos} conjuntos: pasas de ${c.antes} a ${c.antes + c.nuevos}.`} Por ejemplo, con ${E(c.ej.map(id => nom(P(id)).toLowerCase()).join(' y '))}.</p></div></div>`).join('') : `<p class="sub">${r.faltan.length ? `Necesitas ${r.faltan.join(' y ')}: con una sola compra aún no sale ningún conjunto.` : 'Ninguna compra suelta añade conjuntos nuevos con estas reglas.'}</p>`);
+  h += `<h2>Posibles duplicados</h2>` + (r.duplicados.length ? r.duplicados.map(g => `<div style="padding:10px 0;border-bottom:1px solid var(--line)"><h3>${g.ids.length} × ${E(g.sub)}</h3><p class="dato">Mismo tipo, ${g.colores.length > 1 ? 'colores casi iguales' : 'color'} (${g.colores.join(', ')}), ${ESTAMPADOS[g.est].toLowerCase()} y formalidad ${g.f[0] === g.f[1] ? g.f[0] : g.f.join('-')}.</p><div class="tira">${g.ids.map(id => tarjeta(P(id))).join('')}</div></div>`).join('') : `<p class="sub">Ninguno: no hay dos prendas del mismo tipo, color y formalidad.</p>`);
+  h += `<h2>No encajan con nada</h2>` + (r.faltan.length ? `<p class="sub">No se puede valorar: necesitas ${r.faltan.join(' y ')}.</p>` : r.noEncajan.length ? r.noEncajan.map(x => lin(x.id, x.dato)).join('') : `<p class="sub">Todas las prendas entran en alguno de tus ${r.total} conjuntos posibles.</p>`);
+  h += `<h2>Casi no se usan</h2>` + (r.pocoUso.length ? r.pocoUso.map(x => lin(x.id, x.dato)).join('') : `<p class="sub">Ninguna por ahora. Se detectan por la frecuencia que indiques en la ficha y por los usos que registres.</p>`);
+  return h + `<p class="sub" style="margin-top:24px">La app solo sugiere: nunca archiva ni borra nada por su cuenta.</p>`;
+}
+
+// --- Ajustes
+function vAjustes() {
+  const d = S.conj.filter(c => c.tipo === 'desc').length;
+  return `<div class="cab"><h1>Ajustes</h1></div><h2 style="margin-top:8px">Copia de seguridad</h2><p class="sub">${S.aj.copia ? 'Última copia: ' + new Date(S.aj.copia).toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric' }) + '.' : 'Aún no has hecho ninguna copia.'} Incluye fotos, favoritas y ajustes.</p><button class="btn" style="margin-top:10px" data-a="copia">Hacer o recuperar copia</button>
+  <h2>Categorías y rangos</h2>${S.aj.cats.map(c => `<button class="lin" data-a="edcat" data-v="${E(c.id)}"><span class="crece"><h3>${E(c.n)}</h3><p>Objetivo ${c.min}-${c.max} · ${c.subs.length} tipos</p></span>${ico('ir')}</button>`).join('')}<button class="btn" style="margin-top:12px" data-a="edcat" data-v="">Nueva categoría</button>
+  <h2>Ocasiones</h2>${S.aj.ocs.map(o => `<button class="lin" data-a="edoc" data-v="${E(o.id)}"><span class="crece"><h3>${E(o.n)}</h3><p>Formalidad ${o.min}-${o.max}${o.min === 3 && o.dep !== 'solo' ? ' · admite vaqueros' : ''}${o.dep === 'solo' ? ' · solo ropa deportiva' : o.dep === 'si' ? ' · admite ropa deportiva' : ''}</p></span>${ico('ir')}</button>`).join('')}<button class="btn" style="margin-top:12px" data-a="edoc" data-v="">Nueva ocasión</button>
+  ${d ? `<h2>Descartes</h2><p class="sub">${d} ${d === 1 ? 'conjunto descartado que no volverá' : 'conjuntos descartados que no volverán'} a salir.</p><button class="btn" style="margin-top:10px" data-a="olvidadesc">Volver a mostrarlos</button>` : ''}`;
+}
+let G = null; // categoría u ocasión en edición
+function edCat(id) {
+  if (id !== undefined) G = id ? structuredClone(S.aj.cats.find(c => c.id === id)) : { id: nuevoId(), n: '', min: 2, max: 6, subs: [{ id: nuevoId(), n: '', h: 'base', f: 2, t: 'vei' }], _nueva: 1 };
+  hoja(G._nueva ? 'Nueva categoría' : G.n, `<label class="et">Nombre<input class="campo" data-g="n" value="${E(G.n)}" maxlength="40"></label><div class="dos" style="margin-top:12px"><label>Mínimo<input class="campo" type="number" inputmode="numeric" min="0" max="99" data-g="min" value="${G.min}"></label><label>Máximo<input class="campo" type="number" inputmode="numeric" min="0" max="99" data-g="max" value="${G.max}"></label></div>
+  <div class="bl"><h3>Tipos de prenda</h3>${G.subs.map((s, i) => `<div class="edcat"><div class="fila"><input class="campo crece" data-g="subs.${i}.n" value="${E(s.n)}" placeholder="Nombre del tipo" aria-label="Nombre del tipo" maxlength="40"><button class="ico" data-a="g-quitasub" data-v="${i}" aria-label="Quitar ${E(s.n)}">${ico('basura')}</button></div><select class="campo" data-g="subs.${i}.h" aria-label="Dónde va">${opc(Object.entries(HUECOS), s.h)}</select></div>`).join('')}<button class="btn" data-a="g-massub">Añadir tipo</button></div>`,
+    `${G._nueva ? '' : '<button class="btn peligro" data-a="g-borracat">Borrar</button>'}<button class="btn pri" data-a="g-guardacat">Guardar</button>`);
+}
+function edOc(id) {
+  G = id ? { ...S.aj.ocs.find(c => c.id === id) } : { id: nuevoId(), n: '', min: 2, max: 3, dep: 'no', _nueva: 1 };
+  const ns = [1, 2, 3, 4, 5].map(n => [n, `${n} · ${FORMAL[n]}`]);
+  hoja(G._nueva ? 'Nueva ocasión' : G.n, `<label class="et">Nombre<input class="campo" data-g="n" value="${E(G.n)}" maxlength="40"></label><div class="dos" style="margin:12px 0"><label>Formalidad desde<select class="campo" data-g="min">${opc(ns, G.min)}</select></label><label>Hasta<select class="campo" data-g="max">${opc(ns, G.max)}</select></label></div><label class="et">Ropa deportiva<select class="campo" data-g="dep">${opc([['no', 'No'], ['si', 'Permitida'], ['solo', 'Solo deportiva']], G.dep)}</select></label>`, `${G._nueva || S.aj.ocs.length < 2 ? '' : '<button class="btn peligro" data-a="g-borraoc">Borrar</button>'}<button class="btn pri" data-a="g-guardaoc">Guardar</button>`);
+}
+const rangoOK = () => { G.n = G.n.trim(); G.min = Math.round(+G.min); G.max = Math.round(+G.max); if (!G.n) throw new Error('Falta el nombre.'); if (!(G.min >= 0 && G.max >= G.min && G.max <= 99)) throw new Error('El máximo tiene que ser igual o mayor que el mínimo.'); delete G._nueva; };
+
+// --- Copia de seguridad
+const b64 = b => { const u = new Uint8Array(b); let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s); };
+const deB64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer;
+async function crearCopia() {
+  const fotos = await todo('fotos'), aj = { ...S.aj, copia: Date.now() };
+  // Por trozos: 200 fotos en un único texto gigante podrían agotar la memoria del iPhone.
+  const partes = [`{"app":"armario","version":1,"fecha":"${new Date().toISOString()}","ajustes":${JSON.stringify(aj)},"conjuntos":${JSON.stringify(S.conj)},"prendas":${JSON.stringify(S.prendas)},"fotos":{`];
+  fotos.forEach((f, i) => partes.push(`${i ? ',' : ''}${JSON.stringify(f.id)}:"${b64(f.b)}"`)); partes.push('}}');
+  return new File(partes, `armario-${hoyISO()}.json`, { type: 'application/json' });
+}
+let copiaLista = null;
+async function hCopia() {
+  copiaLista = null;
+  hoja('Copia de seguridad', `<h3>Guardar</h3><p class="sub">Un archivo con ${S.prendas.length} prendas y sus fotos. En iPhone elige «Guardar en Archivos» y una carpeta de iCloud Drive.</p><button class="btn pri ancho" style="margin-top:10px" id="bcop" data-a="guardacopia" disabled>Preparando copia…</button><div class="bl"><h3>Recuperar</h3><p class="sub">Sustituye lo que haya en este dispositivo por el contenido de la copia. Antes verás un resumen.</p><label class="btn ancho" style="margin-top:10px">Elegir archivo de copia<input class="oculto" type="file" accept=".json,application/json" data-u="copia"></label></div>`);
+  copiaLista = await crearCopia(); const b = $('#bcop'); if (!b) return;
+  if (!S.prendas.length) b.textContent = 'No hay nada que copiar'; else { b.disabled = false; b.textContent = `Guardar copia (${(copiaLista.size / 1e6).toFixed(1).replace('.', ',')} MB)`; }
+}
+const HU = Object.keys(HUECOS), txt = (v, n) => String(v ?? '').trim().slice(0, n), ent = (v, a, b, d) => { v = Math.round(+v); return v >= a && v <= b ? v : d; };
+function leerCopia(texto) {
+  let j; try { j = JSON.parse(texto); } catch { throw new Error('El archivo está dañado o no es una copia de Armario.'); }
+  if (j?.app !== 'armario' || !Array.isArray(j.prendas) || !j.ajustes || typeof j.fotos !== 'object') throw new Error('Ese archivo no es una copia de Armario.');
+  const a = j.ajustes, cats = (Array.isArray(a.cats) ? a.cats : []).filter(c => c?.id && c.subs?.length).map(c => { const min = ent(c.min, 0, 99, 0); return { id: txt(c.id, 60), n: txt(c.n, 40), min, max: ent(c.max, min, 99, min), subs: c.subs.map(s => ({ id: txt(s.id, 60), n: txt(s.n, 40), h: HU.includes(s.h) ? s.h : 'base', f: ent(s.f, 1, 5, 2), t: [...'vei'].filter(x => String(s.t).includes(x)).join('') || 'vei', ...(s.c && { c: txt(s.c, 200) }), ...(s.d && { d: 1 }) })) }; });
+  const ocs = (Array.isArray(a.ocs) ? a.ocs : []).filter(o => o?.id).map(o => { const min = ent(o.min, 1, 5, 1); return { id: txt(o.id, 60), n: txt(o.n, 40), min, max: ent(o.max, min, 5, 5), dep: ['no', 'si', 'solo'].includes(o.dep) ? o.dep : 'no' }; });
+  if (!cats.length || !ocs.length) throw new Error('La copia está incompleta: faltan las categorías.');
+  const fotos = Object.entries(j.fotos).map(([id, s]) => ({ id, b: deB64(s) })), con = new Set(fotos.map(f => f.id));
+  const prendas = j.prendas.map(p => limpiar({ ...p, foto: con.has(p.id) }, cats)).filter(p => p.id);
+  const conj = (Array.isArray(j.conjuntos) ? j.conjuntos : []).filter(c => c?.id && (c.tipo === 'fav' ? Array.isArray(c.ids) : c.tipo === 'desc')).map(c => c.tipo === 'fav' ? { id: String(c.id), tipo: 'fav', ids: c.ids.map(String), nucleo: String(c.nucleo), porque: txt(c.porque, 500) } : { id: String(c.id), tipo: 'desc', nucleo: String(c.nucleo) });
+  const aj = { id: 'aj', v: ent(a.v, 1, 99, 1), cats, ocs, copia: +a.copia || 0, cambio: +a.cambio || 0, num: Math.max(+a.num || 0, ...prendas.map(p => p.num || 0)) };
+  migrar(aj, prendas);
+  return { fecha: j.fecha, prendas, fotos, conj, aj };
+}
+async function recuperar(file) {
+  const c = leerCopia(await file.text()), n = S.prendas.length;
+  if (!await confirma('Recuperar copia', `La copia del ${new Date(c.fecha).toLocaleDateString('es')} tiene ${c.prendas.length} prendas y ${c.fotos.length} fotos. ${n ? `Sustituirá las ${n} que hay ahora en este dispositivo.` : ''}`, n ? 'Sustituir' : 'Recuperar', n)) return;
+  await tx(['prendas', 'fotos', 'conjuntos', 'ajustes'], s => { for (const t of ['prendas', 'fotos', 'conjuntos', 'ajustes']) s(t).clear(); c.prendas.forEach(p => s('prendas').put(p)); c.fotos.forEach(f => s('fotos').put(f)); c.conj.forEach(x => s('conjuntos').put(x)); s('ajustes').put(c.aj); });
+  await cargar(); V.fija = ''; V.cat = ''; V.tab = 'armario'; cerrarHoja(); toast(`Recuperadas ${c.prendas.length} prendas.`);
+}
+
+// --- Acciones
+const pon = (k, f) => v => { F[k] = v; f?.(); pintaFicha(1); };
+const ACC = {
+  tab: v => { V.tab = v; pinta(); scrollTo(0, 0); }, cerrar: async () => { if (F?._dirty && !await confirma('Cerrar sin guardar', 'Perderás los cambios de esta prenda.', 'Cerrar', 1)) return; cola = []; cerrarHoja(); },
+  mas: hMas, copia: hCopia, ia: hIA, filtros: hFiltros, abrir: v => { cola = []; ficha(P(v)); },
+  cat: v => { V.cat = v; const x = $('.desliza').scrollLeft; pinta(); if ($('.desliza')) $('.desliza').scrollLeft = x; }, verarch: () => { V.arch = !V.arch; V.cat = ''; pinta(); hFiltros(); },
+  limpiafiltros: () => { Object.assign(V, { q: '', cat: '', fcol: '', ftemp: '', ff: '', fest: '', arch: false }); cerrarHoja(); },
+  sinfoto: () => { cola = []; ficha(limpiar({ id: nuevoId() }, S.aj.cats), true); }, cola: () => { cola = S.prendas.filter(p => p.pend).sort((a, b) => (a.num || 0) - (b.num || 0)).map(p => p.id); ficha(P(cola[0])); },
+  'f-cat': v => { if (F.cat !== v) { F.cat = v; F.sub = catDe(F, S.aj.cats).subs[0].id; porDefecto(); } pintaFicha(1); }, 'f-sub': v => pon('sub', porDefecto)(v), 'f-c1': pon('c1'), 'f-c2': pon('c2'), 'f-est': pon('est'), 'f-estado': pon('estado'), 'f-frec': pon('frec'),
+  'f-f': v => { F._tf = true; pon('f')(+v); }, 'f-temp': v => { const t = [...'vei'].filter(x => (x === v) !== F.temp.includes(x)).join(''); if (!t) return toast('Deja al menos una temporada.'); F._tt = true; pon('temp')(t); },
+  'f-guardar': guardarFicha, 'f-saltar': () => ficha(P(cola[cola.indexOf(F.id) + 1])),
+  'f-fijar': () => { if (F._dirty) return toast('Guarda antes los cambios.'); const p = P(F.id); V.fija = p.id; V.ver = 'ideas'; V.tab = 'combinar'; V.ideas = null; V.form = 0; if (!p.temp.includes(V.temp)) V.temp = p.temp[0]; const l = ligera(p, S.aj.cats), sirve = o => cabe([l], o); if (!sirve(S.aj.ocs.find(o => o.id === V.oc) || S.aj.ocs[0])) V.oc = (S.aj.ocs.find(sirve) || S.aj.ocs[0]).id; cerrarHoja(); scrollTo(0, 0); },
+  'f-uso': async () => { const hoy = F.usos.includes(hoyISO()); await usar([F.id], hoy); F.usos = P(F.id).usos; pintaFicha(1); toast(hoy ? 'Uso de hoy quitado.' : 'Uso de hoy apuntado.'); },
+  'f-arch': async () => { if (F._dirty) return toast('Guarda antes los cambios.'); const p = P(F.id), q = { ...p, arch: !p.arch }; await guardaPrendas([q]); cerrarHoja(); toast(q.arch ? 'Archivada.' : 'De vuelta en el armario.', 'Deshacer', async () => { await guardaPrendas([p]); pinta(); }); },
+  'f-borrar': async () => {
+    const p = P(F.id), fs = S.conj.filter(c => c.ids?.includes(p.id));
+    if (!await confirma('Borrar ' + nom(p), `Se borra la prenda con su foto y no se puede deshacer.${fs.length ? ` También desaparece de favoritas (${fs.length}).` : ''} Si solo quieres apartarla, archívala.`, 'Borrar', 1)) return;
+    S.aj.cambio = Date.now(); await tx(['prendas', 'fotos', 'conjuntos', 'ajustes'], s => { s('prendas').delete(p.id); s('fotos').delete(p.id); fs.forEach(c => s('conjuntos').delete(c.id)); s('ajustes').put(S.aj); });
+    S.prendas = S.prendas.filter(x => x !== p); S.conj = S.conj.filter(c => !fs.includes(c)); if (S.url[p.id]) { URL.revokeObjectURL(S.url[p.id]); delete S.url[p.id]; } if (V.fija === p.id) V.fija = ''; V.ideas = null; cola = []; cerrarHoja(); toast('Prenda borrada.');
+  },
+  laminas: async () => { await entregar(laminas); }, copiaprompt: async () => { await navigator.clipboard.writeText(promptIA(S.aj.cats)); toast('Texto copiado.'); }, importaria: importarIA,
+  ver: v => { V.ver = v; pinta(); }, temp: v => { V.temp = v; V.ideas = null; V.vistos.clear(); pinta(); }, oc: v => { V.oc = v; V.ideas = null; V.vistos.clear(); const x = $('.desliza').scrollLeft; pinta(); $('.desliza').scrollLeft = x; }, otras: () => { if (V.vistos.size >= V.ideas.total) V.vistos.clear(); V.ideas = null; pinta(); scrollTo(0, 0); },
+  elegirfija: () => { const c = S.aj.cats; hoja('Fijar una prenda', c.map(k => { const xs = S.prendas.filter(p => util(p) && p.cat === k.id && p.temp.includes(V.temp)); return xs.length ? `<div class="bl"><h3>${E(k.n)}</h3><div class="tira">${xs.map(p => tarjeta(p).replace('data-a="abrir"', 'data-a="fijar"')).join('')}</div></div>` : ''; }).join('') || `<p>No tienes prendas de ${TEMP[V.temp]}.</p>`); },
+  fijar: v => { V.fija = v; V.ideas = null; V.vistos.clear(); cerrarHoja(); }, soltar: () => { V.fija = ''; V.ideas = null; pinta(); },
+  fav: async v => {
+    const ids = v.split('|'), id = idFav(ids), ya = S.conj.find(c => c.id === id), idea = V.ideas?.lista.find(c => idFav(c.ids) === id);
+    if (ya) { await tx(['conjuntos'], s => s('conjuntos').delete(id)); S.conj = S.conj.filter(c => c !== ya); toast('Quitada de favoritas.', 'Deshacer', async () => { await tx(['conjuntos'], s => s('conjuntos').put(ya)); S.conj.push(ya); pinta(); }); }
+    else { const c = { id, tipo: 'fav', ids, nucleo: idea.nucleo, porque: idea.porque }; await tx(['conjuntos'], s => s('conjuntos').put(c)); S.conj.push(c); toast('Guardada en favoritas.'); }
+    S.aj.cambio = Date.now(); const i = V.ideas; await guardaAj(); V.ideas = i; pinta();
+  },
+  usar: async v => { const ids = v.split('|'), h = hoyISO(), quitar = ids.every(id => P(id).usos.includes(h)), hechas = await usar(ids, quitar); pinta(); toast(quitar ? 'Uso de hoy quitado.' : `Apuntado hoy: ${hechas.length} prendas.`, 'Deshacer', async () => { await usar(hechas, !quitar); pinta(); }); },
+  descartar: async v => { const c = { id: 'd:' + v, tipo: 'desc', nucleo: v }, i = V.ideas, antes = i.lista; await tx(['conjuntos'], s => s('conjuntos').put(c)); S.conj.push(c); i.lista = i.lista.filter(x => x.nucleo !== v); i.total--; if (!i.lista.length) V.ideas = null; pinta(); toast('Descartado: no volverá a salir.', 'Deshacer', async () => { await tx(['conjuntos'], s => s('conjuntos').delete(c.id)); S.conj = S.conj.filter(x => x !== c); i.lista = antes; i.total++; V.ideas = i; pinta(); }); },
+  olvidadesc: async () => { const xs = S.conj.filter(c => c.tipo === 'desc'); await tx(['conjuntos'], s => xs.forEach(c => s('conjuntos').delete(c.id))); S.conj = S.conj.filter(c => c.tipo !== 'desc'); V.ideas = null; pinta(); toast('Volverán a salir.'); },
+  guardacopia: async () => { if (await entregar([copiaLista])) { S.aj.copia = Date.now(); await guardaAj(); cerrarHoja(); toast('Copia creada. Comprueba que está en su carpeta.'); } },
+  edcat: edCat, edoc: edOc, 'g-massub': () => { G.subs.push({ id: nuevoId(), n: '', h: G.subs.at(-1)?.h || 'base', f: 2, t: 'vei' }); const y = $('#hoja .hcue').scrollTop; edCat(); $('#hoja .hcue').scrollTop = y + 200; },
+  'g-quitasub': v => { const s = G.subs[v], n = S.prendas.filter(p => p.cat === G.id && p.sub === s.id).length; if (n) return toast(`Hay ${n} prendas de este tipo. Cámbialas antes.`); if (G.subs.length < 2) return toast('Tiene que quedar al menos un tipo.'); G.subs.splice(v, 1); const y = $('#hoja .hcue').scrollTop; edCat(); $('#hoja .hcue').scrollTop = y; },
+  'g-guardacat': async () => { rangoOK(); G.subs.forEach(s => s.n = s.n.trim()); if (G.subs.some(s => !s.n)) return toast('Hay un tipo sin nombre.'); const i = S.aj.cats.findIndex(c => c.id === G.id); i < 0 ? S.aj.cats.push(G) : S.aj.cats[i] = G; await guardaAj(); cerrarHoja(); toast('Categoría guardada.'); },
+  'g-borracat': async () => { const n = S.prendas.filter(p => p.cat === G.id).length; if (n) return toast(`Tiene ${n} prendas, contando archivadas. Muévelas antes.`); if (S.aj.cats.length < 2) return toast('Tiene que quedar al menos una categoría.'); if (!await confirma('Borrar ' + G.n, 'La categoría está vacía. No se borra ninguna prenda.', 'Borrar', 1)) return; S.aj.cats = S.aj.cats.filter(c => c.id !== G.id); await guardaAj(); cerrarHoja(); },
+  'g-guardaoc': async () => { rangoOK(); const i = S.aj.ocs.findIndex(c => c.id === G.id); i < 0 ? S.aj.ocs.push(G) : S.aj.ocs[i] = G; await guardaAj(); cerrarHoja(); toast('Ocasión guardada.'); },
+  'g-borraoc': async () => { if (!await confirma('Borrar ' + G.n, 'Solo se borra la ocasión, no las prendas.', 'Borrar', 1)) return; S.aj.ocs = S.aj.ocs.filter(c => c.id !== G.id); if (V.oc === G.id) V.oc = S.aj.ocs[0].id; await guardaAj(); cerrarHoja(); },
+};
+const mensaje = e => e?.name === 'QuotaExceededError' ? 'No queda espacio en el dispositivo. Libera algo y repite.' : e?.message || 'Algo ha fallado. Inténtalo otra vez.';
+const intenta = async fn => { try { await fn(); } catch (e) { console.error(e); toast(mensaje(e)); } };
+let ocupado = false; // evita el doble toque mientras se guarda
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled || ocupado) return; const a = b.dataset.a; if (a.startsWith('f-') && !['f-guardar', 'f-saltar', 'f-fijar', 'f-uso', 'f-arch', 'f-borrar'].includes(a)) F._dirty = true; intenta(async () => { ocupado = true; try { const r = ACC[a](b.dataset.v); if (['f-guardar', 'usar', 'fav', 'descartar'].includes(a)) await r; else { ocupado = false; await r; } } finally { ocupado = false; } }); });
+document.addEventListener('input', e => { const t = e.target, d = t.dataset; if (d.k && F) { F[d.k] = t.value; F._dirty = true; } if (d.i) { V[d.i] = t.value; $('#rej').innerHTML = rejilla(); } if (d.g && G) { const r = d.g.split('.'), k = r.pop(); r.reduce((o, x) => o[x], G)[k] = t.value; } });
+document.addEventListener('change', e => {
+  const t = e.target, d = t.dataset;
+  if (d.f) { V[d.f] = t.value; V.ideas = null; V.vistos.clear(); pinta(); }
+  if (d.u && t.files.length) { const fs = [...t.files]; t.value = ''; intenta(() => ({ varias: () => fotosNuevas(fs), foto: async () => { F._foto = await comprimir(fs[0]); F._url = S.url['*'] = URL.createObjectURL(new Blob([F._foto], { type: 'image/jpeg' })); F._dirty = true; pintaFicha(1); }, json: async () => { $('#json').value = await fs[0].text(); }, copia: () => recuperar(fs[0]) })[d.u]()); }
+});
+$('#hoja').addEventListener('cancel', e => { e.preventDefault(); ACC.cerrar(); });
+
+async function cargar() {
+  Object.values(S.url).forEach(u => URL.revokeObjectURL(u)); S.url = {};
+  const [ps, fs, cj, aj] = await Promise.all(['prendas', 'fotos', 'conjuntos', 'ajustes'].map(todo));
+  S.prendas = ps; S.conj = cj; S.aj = aj[0] || AJ0(); fs.forEach(ponURL); V.ideas = null;
+  if (migrar(S.aj, ps)) await tx(['prendas', 'ajustes'], s => { ps.forEach(p => s('prendas').put(p)); s('ajustes').put(S.aj); });
+}
+(async () => {
+  try { db = await abrirDB(); await cargar(); } catch (e) { $('main').innerHTML = `<div class="vacio"><h3>No puedo guardar datos aquí</h3><p>Abre la app desde su dirección web y fuera del modo privado. (${E(e?.message)})</p></div>`; return; }
+  pinta();
+  navigator.storage?.persist?.().catch(() => { });
+  if (location.protocol.startsWith('http')) navigator.serviceWorker?.register('sw.js').catch(() => { }); // sin sw.js la app funciona igual, pero necesita conexión para abrirse
+})();
+</script>
+</body>
+</html>
